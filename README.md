@@ -1,4 +1,10 @@
-# Foyer
+<p align="center">
+  <img src="docs/images/icon.png" width="128" height="128" alt="Foyer app icon: a teal pixel-art armchair">
+</p>
+
+<h1 align="center">Foyer</h1>
+
+<p align="center">A native iOS app for your self-hosted media server.</p>
 
 > [!IMPORTANT]
 > **This code in this project was made entirely with AI.** It was made for a personal need, but I decided to share it in case someone else found it useful.
