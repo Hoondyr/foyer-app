@@ -22,7 +22,17 @@
           "NSLocalNetworkUsageDescription": "Foyer connects to Sonarr, Radarr and other services on your local network."
         }
       },
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "2",
+          "date": "2026-12-21",
+          "localizedDescription": "**Full Changelog**: https://github.com/Hoondyr/foyer-app/commits/v1.0.0",
+          "downloadURL": "https://github.com/Hoondyr/foyer-app/releases/download/v1.0.0/Foyer.ipa",
+          "size": 14900685,
+          "minOSVersion": "27.0"
+        }
+      ]
     }
   ],
   "news": []
