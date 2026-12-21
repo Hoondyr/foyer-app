@@ -1,0 +1,6 @@
+{"data": [
+  {"provider": "opensubtitlescom", "subtitle": "abc123", "language": "en", "forced": "False", "hearing_impaired": "True",
+   "original_format": "False", "score": 93, "orig_score": 112, "release_info": ["Dune.2021.1080p.WEB"], "uploader": "bob", "url": "https://example.com/s", "matches": [], "dont_matches": []},
+  {"provider": "podnapisi", "subtitle": "x9", "language": "en", "forced": "False", "hearing_impaired": "False",
+   "original_format": "True", "score": 70, "release_info": null}
+]}

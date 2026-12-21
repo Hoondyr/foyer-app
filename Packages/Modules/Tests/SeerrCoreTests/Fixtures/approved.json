@@ -1,0 +1,3 @@
+{"id": 12, "status": 2, "type": "movie", "is4k": false, "createdAt": "2026-12-20T18:00:00Z", "updatedAt": "2026-12-20T19:00:00Z",
+ "requestedBy": {"id": 3, "displayName": "Alex"}, "modifiedBy": {"id": 1, "displayName": "Owner"},
+ "media": {"id": 40, "mediaType": "movie", "tmdbId": 945961, "status": 3}}

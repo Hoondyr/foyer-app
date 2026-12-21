@@ -1,0 +1,12 @@
+[
+  {"id": 7, "title": "Dune: Part Two", "sortTitle": "dune part two", "year": 2024, "status": "released",
+   "overview": "Paul.", "studio": "Legendary", "runtime": 166,
+   "images": [{"coverType": "poster", "url": "/MediaCover/7/poster.jpg", "remoteUrl": "https://image.tmdb.org/p.jpg"}],
+   "monitored": true, "hasFile": true, "isAvailable": true, "sizeOnDisk": 9019431321, "qualityProfileId": 4, "tmdbId": 693134,
+   "added": "2024-03-01T10:00:00Z", "inCinemas": "2024-02-27T00:00:00Z", "physicalRelease": "2024-05-14T00:00:00Z", "digitalRelease": "2024-04-16T00:00:00Z",
+   "movieFile": {"id": 70, "movieId": 7, "relativePath": "Dune Part Two (2024).mkv", "size": 9019431321,
+                 "quality": {"quality": {"id": 7, "name": "Bluray-1080p"}, "revision": {"version": 1}}},
+   "tags": [1]},
+  {"id": 8, "title": "Future Film", "year": 2027, "status": "announced", "images": null,
+   "monitored": true, "hasFile": false, "isAvailable": false, "qualityProfileId": 4, "tmdbId": 111}
+]

@@ -1,0 +1,2 @@
+[{"id": 0, "name": "Radarr", "is4k": false, "isDefault": true, "activeDirectory": "/movies", "activeProfileId": 4},
+ {"id": 1, "name": "Radarr 4K", "is4k": true, "isDefault": true, "activeDirectory": "/movies4k", "activeProfileId": 5}]

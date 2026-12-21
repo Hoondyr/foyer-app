@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1, "path": "/downloads/Kesha - Rainbow/01 - Bastards.flac", "name": "01 - Bastards", "size": 31457280,
+    "artist": {"id": 3, "artistName": "Kesha", "foreignArtistId": "x"},
+    "album": {"id": 7, "title": "Rainbow", "artistId": 3},
+    "albumReleaseId": 70,
+    "tracks": [{"id": 101, "mediumNumber": 1, "absoluteTrackNumber": 1, "trackNumber": "1", "title": "Bastards", "hasFile": false}],
+    "quality": {"quality": {"id": 6, "name": "FLAC"}, "revision": {"version": 1, "real": 0, "isRepack": false}},
+    "releaseGroup": "GRP", "qualityWeight": 600, "downloadId": "SAB9", "indexerFlags": 0,
+    "rejections": [], "audioTags": {"title": "Bastards"}, "additionalFile": false,
+    "replaceExistingFiles": false, "disableReleaseSwitching": false
+  },
+  {
+    "id": 2, "path": "/downloads/Kesha - Rainbow/02.flac", "name": "02", "size": 1000,
+    "artist": {"id": 3, "artistName": "Kesha"},
+    "albumReleaseId": 0, "tracks": [],
+    "quality": {"quality": {"id": 6, "name": "FLAC"}, "revision": {"version": 1, "real": 0, "isRepack": false}},
+    "downloadId": "SAB9",
+    "rejections": [{"reason": "Couldn't find similar album", "type": "permanent"}]
+  },
+  {
+    "id": 3, "path": "/downloads/Kesha - Rainbow/cover.flac", "name": "cover", "size": 10,
+    "albumReleaseId": 0, "tracks": [], "downloadId": "SAB9",
+    "rejections": [{"reason": "Unknown artist", "type": "permanent"}]
+  }
+]

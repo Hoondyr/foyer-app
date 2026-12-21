@@ -1,0 +1,3 @@
+{"status":"Pulling from library/nginx","id":"latest"}
+{"status":"Digest: sha256:abc"}
+{"status":"Status: Downloaded newer image for nginx:latest"}

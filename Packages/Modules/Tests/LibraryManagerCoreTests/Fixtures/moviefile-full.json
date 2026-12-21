@@ -1,0 +1,8 @@
+{"id": 70, "movieId": 7, "relativePath": "Dune Part Two (2024) {edition-Director's Cut}.mkv",
+ "path": "/movies/Dune Part Two (2024)/Dune Part Two (2024) {edition-Director's Cut}.mkv",
+ "size": 9019431321, "dateAdded": "2026-10-01T10:00:00Z", "releaseGroup": "FLUX", "edition": "Director's Cut",
+ "languages": [{"id": 1, "name": "English"}],
+ "quality": {"quality": {"id": 3, "name": "WEBDL-2160p"}, "revision": {"version": 1, "real": 0, "isRepack": true}},
+ "customFormats": [{"id": 4, "name": "DV HDR10"}], "customFormatScore": -20,
+ "mediaInfo": {"audioChannels": 7.1, "audioCodec": "TrueHD Atmos", "videoCodec": "h265", "resolution": "3840x2160",
+               "videoDynamicRange": "HDR", "videoDynamicRangeType": "DV HDR10", "runTime": "2:46:12"}}

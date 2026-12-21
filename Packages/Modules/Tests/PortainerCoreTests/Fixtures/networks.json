@@ -1,0 +1,5 @@
+[
+ {"Id":"n1","Name":"bridge","Driver":"bridge","Scope":"local","IPAM":{"Config":[{"Subnet":"172.17.0.0/16","Gateway":"172.17.0.1"}]}},
+ {"Id":"n2","Name":"media_default","Driver":"bridge","Scope":"local","IPAM":{"Config":[{"Subnet":"172.18.0.0/16"}]}},
+ {"Id":"n3","Name":"host","Driver":"host","Scope":"local","IPAM":{"Config":[]}}
+]

@@ -1,0 +1,1 @@
+{"page":1,"perPage":500,"totalItems":-1,"totalPages":-1,"items":[{"id":"c1","system":"sys1nas","name":"sonarr","status":"Up 3 days","health":2,"cpu":1.2,"memory":310.5,"net":6.8,"image":"lscr.io/linuxserver/sonarr:latest","ports":"8989","updated":1765576800000},{"id":"c2","system":"sys1nas","name":"broken","status":"Exited (1) 2 hours ago","health":7}]}

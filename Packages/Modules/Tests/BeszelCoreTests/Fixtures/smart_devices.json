@@ -1,0 +1,1 @@
+{"page":1,"perPage":500,"totalItems":-1,"totalPages":-1,"items":[{"id":"sd1","system":"sys1nas","name":"/dev/sda","model":"WDC WD80EFZZ","state":"PASSED","capacity":8001563222016,"temp":34,"hours":21034,"cycles":88,"type":"sat"}]}

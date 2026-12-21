@@ -1,0 +1,1 @@
+{"page":1,"perPage":500,"totalItems":-1,"totalPages":-1,"items":[{"id":"det1","system":"sys1nas","hostname":"mediaserver","os":1,"os_name":"Ubuntu 24.04.3 LTS","kernel":"6.8.0-90-generic","cpu":"AMD Ryzen 7 5700G with Radeon Graphics","arch":"x86_64","cores":8,"threads":16,"memory":33554432000,"podman":false,"updated":"2026-12-12 20:00:00.000Z"}]}

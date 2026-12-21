@@ -1,0 +1,12 @@
+{
+  "id": 3,
+  "title": "Homogenic",
+  "artistId": 1,
+  "monitored": true,
+  "albumType": "Album",
+  "duration": 2626000,
+  "releaseDate": "1997-09-22T00:00:00Z",
+  "images": [{"url": "/MediaCover/Albums/3/cover.jpg?lastWrite=1", "coverType": "cover", "extension": ".jpg"}],
+  "statistics": {"trackFileCount": 10, "trackCount": 10, "totalTrackCount": 10, "sizeOnDisk": 400000000},
+  "artist": {"id": 1, "artistName": "Björk", "monitored": true, "qualityProfileId": 2, "metadataProfileId": 1}
+}

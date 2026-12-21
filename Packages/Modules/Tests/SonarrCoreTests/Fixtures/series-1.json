@@ -1,0 +1,13 @@
+{
+  "id": 1, "title": "The Expanse", "sortTitle": "expanse", "year": 2015, "status": "ended",
+  "images": [], "monitored": true, "qualityProfileId": 4, "tvdbId": 280619,
+  "seasons": [
+    {"seasonNumber": 0, "monitored": false},
+    {"seasonNumber": 1, "monitored": true},
+    {"seasonNumber": 2, "monitored": true}
+  ],
+  "tags": [2], "languageProfileId": 1, "seasonFolder": true,
+  "seriesType": "anime",
+  "titleSlug": "the-expanse",
+  "monitorNewItems": "none", "path": "/tv/The Expanse", "rootFolderPath": "/tv/"
+}

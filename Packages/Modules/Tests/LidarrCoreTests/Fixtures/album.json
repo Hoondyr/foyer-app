@@ -1,0 +1,40 @@
+[
+  {
+    "id": 3,
+    "title": "Homogenic",
+    "disambiguation": "",
+    "overview": "",
+    "artistId": 1,
+    "foreignAlbumId": "a1",
+    "monitored": true,
+    "anyReleaseOk": true,
+    "profileId": 1,
+    "duration": 2626000,
+    "albumType": "Album",
+    "secondaryTypes": [],
+    "mediumCount": 1,
+    "releaseDate": "1997-09-22T00:00:00Z",
+    "images": [{"url": "/MediaCover/Albums/3/cover.jpg?lastWrite=1", "coverType": "cover", "extension": ".jpg"}],
+    "statistics": {"trackFileCount": 10, "trackCount": 10, "totalTrackCount": 10, "sizeOnDisk": 400000000, "percentOfTracks": 100}
+  },
+  {
+    "id": 4,
+    "title": "Joga",
+    "artistId": 1,
+    "monitored": false,
+    "albumType": "EP",
+    "secondaryTypes": ["Remix"],
+    "images": [],
+    "statistics": {"trackFileCount": 0, "trackCount": 0, "totalTrackCount": 5, "sizeOnDisk": 0}
+  },
+  {
+    "id": 5,
+    "title": "Mixtape Vol. 1",
+    "artistId": 1,
+    "monitored": true,
+    "albumType": "Mixtape",
+    "releaseDate": "2020-01-10T00:00:00Z",
+    "secondaryTypes": null,
+    "images": []
+  }
+]

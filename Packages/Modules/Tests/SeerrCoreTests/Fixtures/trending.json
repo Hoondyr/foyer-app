@@ -1,0 +1,7 @@
+{"page": 1, "totalPages": 2, "totalResults": 40, "results": [
+  {"id": 945961, "mediaType": "movie", "title": "Dune: Part Three", "releaseDate": "2026-12-18", "posterPath": "/dune3.jpg",
+   "mediaInfo": {"id": 40, "mediaType": "movie", "tmdbId": 945961, "status": 5}},
+  {"id": 95396, "mediaType": "tv", "name": "Severance", "firstAirDate": "2022-02-17", "posterPath": "/sev.jpg", "mediaInfo": null},
+  {"id": 31, "mediaType": "person", "name": "Some Actor", "profilePath": "/p.jpg"},
+  {"mediaType": "movie", "title": "No id"}
+]}

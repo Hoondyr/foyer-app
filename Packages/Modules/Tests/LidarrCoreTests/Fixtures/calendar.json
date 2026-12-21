@@ -1,0 +1,17 @@
+[
+  {
+    "id": 9, "title": "Fossora", "artistId": 1, "monitored": true, "albumType": "Album",
+    "releaseDate": "2026-12-20T00:00:00Z",
+    "images": [{"url": "/MediaCover/Albums/9/cover.jpg", "coverType": "cover"}],
+    "statistics": {"trackFileCount": 0, "trackCount": 13, "totalTrackCount": 13, "sizeOnDisk": 0},
+    "artist": {"id": 1, "artistName": "Björk", "monitored": true, "images": [{"url": "/MediaCover/1/poster.jpg", "coverType": "poster"}]}
+  },
+  {
+    "id": 10, "title": "Single", "artistId": 1, "monitored": true, "albumType": "Single",
+    "releaseDate": "2026-12-18T00:00:00Z",
+    "images": [],
+    "statistics": {"trackFileCount": 1, "trackCount": 1, "totalTrackCount": 1, "sizeOnDisk": 1},
+    "artist": {"id": 1, "artistName": "Björk", "monitored": true, "images": [{"url": "/MediaCover/1/poster.jpg", "coverType": "poster"}]}
+  },
+  {"id": 11, "title": "No Date", "artistId": 1, "monitored": true, "albumType": "Album", "images": []}
+]

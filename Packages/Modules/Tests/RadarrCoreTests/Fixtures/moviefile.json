@@ -1,0 +1,5 @@
+[{"id": 70, "movieId": 7, "relativePath": "Dune Part Two (2024).mkv", "path": "/movies/Dune Part Two (2024)/Dune Part Two (2024).mkv",
+  "size": 9019431321, "releaseGroup": "FLUX",
+  "quality": {"quality": {"id": 3, "name": "WEBDL-2160p"}, "revision": {"version": 1, "real": 0, "isRepack": false}},
+  "customFormats": [{"id": 4, "name": "DV HDR10"}], "customFormatScore": 1500,
+  "mediaInfo": {"videoCodec": "h265", "resolution": "3840x2160", "videoDynamicRangeType": "DV HDR10", "audioCodec": "TrueHD Atmos", "audioChannels": 7.1}}]

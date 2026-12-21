@@ -1,0 +1,11 @@
+{
+  "page": 1, "pageSize": 50, "sortKey": "movieMetadata.sortTitle", "sortDirection": "ascending", "totalRecords": 3,
+  "records": [
+    {"id": 7, "title": "Dune: Part Two", "year": 2024, "status": "released", "images": [], "monitored": true, "hasFile": false, "isAvailable": true,
+     "qualityProfileId": 4, "tmdbId": 693134, "tags": [], "inCinemas": "2024-02-27T00:00:00Z", "digitalRelease": "2024-04-16T00:00:00Z"},
+    {"id": 8, "title": "Future Film", "year": 2027, "status": "announced", "images": [], "monitored": true, "hasFile": false, "isAvailable": false,
+     "qualityProfileId": 4, "tmdbId": 1, "tags": []},
+    {"id": 9, "title": "Untitled", "year": 0, "status": "tba", "images": [], "monitored": true, "hasFile": false, "isAvailable": false,
+     "qualityProfileId": 4, "tmdbId": 2, "tags": []}
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"id": 1, "quality": {"id": 0, "name": "Unknown", "source": "unknown", "resolution": 0}, "title": "Unknown", "weight": 1},
+  {"id": 2, "quality": {"id": 3, "name": "WEBDL-1080p", "source": "web", "resolution": 1080}, "title": "WEBDL-1080p", "weight": 2},
+  {"id": 3, "quality": {"id": 7, "name": "Bluray-1080p", "source": "bluray", "resolution": 1080}, "title": "Bluray-1080p", "weight": 3}
+]

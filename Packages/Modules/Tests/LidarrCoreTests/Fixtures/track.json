@@ -1,0 +1,5 @@
+[
+  {"id": 31, "artistId": 1, "trackFileId": 101, "albumId": 3, "explicit": false, "absoluteTrackNumber": 2, "trackNumber": "2", "title": "Jóga", "duration": 305000, "mediumNumber": 1, "hasFile": true},
+  {"id": 30, "artistId": 1, "trackFileId": 100, "albumId": 3, "absoluteTrackNumber": 1, "trackNumber": "1", "title": "Hunter", "duration": 255000, "mediumNumber": 1, "hasFile": true},
+  {"id": 40, "artistId": 1, "trackFileId": 0, "albumId": 3, "absoluteTrackNumber": 1, "trackNumber": "A1", "title": "Bonus", "duration": 187000, "mediumNumber": 2, "hasFile": false}
+]

@@ -1,0 +1,4 @@
+{"server": {"id": 0, "name": "Radarr", "is4k": false, "isDefault": true, "activeDirectory": "/movies", "activeProfileId": 4},
+ "profiles": [{"id": 4, "name": "HD-1080p"}, {"id": 6, "name": "Ultra-HD"}],
+ "rootFolders": [{"id": 1, "freeSpace": 100, "path": "/movies", "totalSpace": 200}, {"id": 2, "path": "/kids"}],
+ "tags": []}

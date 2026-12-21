@@ -1,0 +1,5 @@
+[
+ {"Id":"sha256:img1aaaaaaaaaaaa","RepoTags":["lscr.io/linuxserver/sonarr:latest"],"RepoDigests":["lscr.io/linuxserver/sonarr@sha256:aaa111"],"Created":1733000000,"Size":250000000},
+ {"Id":"sha256:img2bbbbbbbbbbbb","RepoTags":["<none>:<none>"],"RepoDigests":null,"Created":1732000000,"Size":1000},
+ {"Id":"sha256:img3cccccccccccc","RepoTags":null,"RepoDigests":["alpine@sha256:ccc333"],"Created":1731000000,"Size":7000000}
+]

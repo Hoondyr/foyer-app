@@ -1,0 +1,5 @@
+{"page": 1, "pageSize": 500, "totalRecords": 1, "records": [
+  {"id": 41, "downloadId": "QB999", "movieId": 9, "title": "Soon.2026.2160p", "status": "downloading", "trackedDownloadState": "downloading",
+   "size": 200.0, "sizeleft": 50.0, "timeleft": "01:00:00", "statusMessages": [],
+   "movie": {"id": 9, "title": "Soon", "year": 2026, "images": [], "monitored": true, "hasFile": false, "qualityProfileId": 4, "tmdbId": 222}}
+]}

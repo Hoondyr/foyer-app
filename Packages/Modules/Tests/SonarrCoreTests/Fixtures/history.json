@@ -1,0 +1,46 @@
+{
+  "page": 1,
+  "pageSize": 50,
+  "sortKey": "date",
+  "sortDirection": "descending",
+  "totalRecords": 4,
+  "records": [
+    {
+      "episodeId": 101, "seriesId": 7,
+      "sourceTitle": "The.Expanse.S01E05.1080p.WEB-DL-GROUP",
+      "quality": {"quality": {"id": 3, "name": "WEBDL-1080p"}, "revision": {"version": 1, "real": 0, "isRepack": false}},
+      "date": "2026-12-03T10:00:00Z", "downloadId": "ABC", "eventType": "grabbed",
+      "data": {"indexer": "Geek", "downloadClientName": "SAB Home"},
+      "episode": {"seriesId": 7, "seasonNumber": 1, "episodeNumber": 5, "title": "Home", "id": 101},
+      "series": {"title": "The Expanse", "id": 7, "seasons": [], "images": []},
+      "id": 12
+    },
+    {
+      "episodeId": 101, "seriesId": 7,
+      "sourceTitle": "The.Expanse.S01E05.1080p.WEB-DL-GROUP",
+      "quality": {"quality": {"id": 3, "name": "WEBDL-1080p"}},
+      "date": "2026-12-03T11:00:00Z", "eventType": "downloadFolderImported",
+      "data": {"downloadClient": "SABnzbd", "downloadClientName": "SAB Home", "importedPath": "/tv/The Expanse/S01E05.mkv"},
+      "episode": {"seriesId": 7, "seasonNumber": 1, "episodeNumber": 5, "title": "Home", "id": 101},
+      "series": {"title": "The Expanse", "id": 7},
+      "id": 13
+    },
+    {
+      "episodeId": 102, "seriesId": 7,
+      "sourceTitle": "The.Expanse.S01E06.720p",
+      "quality": {"quality": {"id": 4, "name": "HDTV-720p"}},
+      "date": "2026-12-02T09:00:00Z", "eventType": "episodeFileDeleted",
+      "data": {"reason": "MissingFromDisk"},
+      "episode": {"seriesId": 7, "seasonNumber": 1, "episodeNumber": 6, "title": null, "id": 102},
+      "series": {"title": "The Expanse", "id": 7},
+      "id": 14
+    },
+    {
+      "episodeId": 0, "seriesId": 99,
+      "sourceTitle": "Gone.Show.S02E01",
+      "date": "2026-12-01T09:00:00Z", "eventType": "brandNewEvent",
+      "data": {},
+      "id": 15
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+[{"id": 4, "isValid": true, "validationFailures": []},
+ {"id": 7, "isValid": false, "validationFailures": [{"propertyName": "", "errorMessage": "Unable to connect to indexer", "severity": "error"}]}]

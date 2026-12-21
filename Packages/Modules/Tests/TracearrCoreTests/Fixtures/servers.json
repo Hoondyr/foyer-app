@@ -1,0 +1,5 @@
+{"data":[
+ {"server_id":"5c1a4c1e-0b2d-4f6a-9d3e-2b7c8f9a1d20","server_name":"Jellyfin","status":"up","reason":null,"server_type":"jellyfin","historical":false,"active_streams":2,"version":"10.11.2"},
+ {"server_id":"6d2b5d2f-1c3e-4a7b-8e4f-3c8d9a0b2e31","server_name":"Attic","status":"down","reason":"unauthorized","server_type":"plex","historical":false,"active_streams":0,"version":null},
+ {"server_id":"7e3c6e3a-2d4f-4b8c-9f5a-4d9e0b1c3f42","server_name":"Old","status":"sleeping","reason":null,"server_type":"emby","historical":true,"active_streams":0,"version":null}
+],"tracearr_version":"3.3.3"}

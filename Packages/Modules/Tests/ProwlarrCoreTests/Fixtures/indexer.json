@@ -1,0 +1,9 @@
+[
+  {"id": 4, "name": "1337x", "enable": true, "redirect": false, "protocol": "torrent", "privacy": "public", "priority": 25,
+   "language": "en-US", "added": "2026-11-02T10:00:00Z", "definitionName": "1337x", "appProfileId": 1, "tags": [],
+   "fields": [{"name": "baseUrl", "value": "https://1337x.to/"}],
+   "capabilities": {"categories": [{"id": 2000, "name": "Movies", "subCategories": [{"id": 2040, "name": "Movies/HD"}]}, {"id": 5000, "name": "TV", "subCategories": []}]}},
+  {"id": 7, "name": "NZBgeek", "enable": true, "redirect": false, "protocol": "usenet", "privacy": "vipOnly", "priority": 10,
+   "added": "2026-10-01T08:30:00.1234567Z", "definitionName": "nzbgeek", "tags": [1], "fields": [{"name": "apiKey", "value": "secret"}],
+   "capabilities": {"categories": [{"id": 5000, "name": "TV"}]}}
+]

@@ -1,0 +1,2 @@
+[{"id": 1, "name": "Sonarr", "implementationName": "Sonarr", "syncLevel": "fullSync", "fields": [], "tags": []},
+ {"id": 2, "name": "Radarr 4K", "implementationName": "Radarr", "syncLevel": "newLevel", "fields": []}]

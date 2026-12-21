@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-02T00:00:00Z",
+  "eventType": "somethingNew",
+  "data": {"message": "Something happened", "droppedPath": null, "reason": ""},
+  "id": 13
+}

@@ -1,0 +1,4 @@
+[
+  {"id": 21, "seriesId": 2, "seasonNumber": 1, "episodeNumber": 5, "title": "Arrival", "airDateUtc": "2026-12-10T02:00:00Z", "hasFile": false, "monitored": true,
+   "series": {"id": 2, "title": "Brand New Show", "status": "continuing", "images": [{"coverType": "poster", "url": "/MediaCover/2/poster.jpg"}], "seasons": [], "monitored": true, "qualityProfileId": 4, "tvdbId": 999001}}
+]

@@ -1,0 +1,16 @@
+{
+  "id": 1,
+  "status": "continuing",
+  "artistName": "Björk",
+  "foreignArtistId": "87c5dedd-371d-4a53-9f7f-80522fb7f3cb",
+  "path": "/music/Björk",
+  "qualityProfileId": 2,
+  "metadataProfileId": 1,
+  "monitored": true,
+  "monitorNewItems": "all",
+  "tags": [3],
+  "links": [{"url": "https://musicbrainz.org/artist/x", "name": "musicbrainz"}],
+  "members": [],
+  "rootFolderPath": "/music",
+  "statistics": {"albumCount": 10, "trackFileCount": 95, "trackCount": 120, "totalTrackCount": 140, "sizeOnDisk": 3221225472}
+}

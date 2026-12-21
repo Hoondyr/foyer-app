@@ -1,0 +1,25 @@
+[
+  {"id": 1, "path": "/downloads/The.Expanse.S01E05E06.1080p/The.Expanse.S01E05E06.1080p.mkv",
+   "relativePath": "The.Expanse.S01E05E06.1080p.mkv", "folderName": "The.Expanse.S01E05E06.1080p",
+   "name": "The.Expanse.S01E05E06.1080p", "size": 2147483648,
+   "series": {"id": 1, "title": "The Expanse", "year": 2015},
+   "seasonNumber": 1,
+   "episodes": [
+     {"id": 105, "seriesId": 1, "seasonNumber": 1, "episodeNumber": 5, "title": "Back to the Butcher", "hasFile": false, "monitored": true},
+     {"id": 106, "seriesId": 1, "seasonNumber": 1, "episodeNumber": 6, "title": "Rock Bottom", "hasFile": true, "monitored": true}
+   ],
+   "releaseGroup": "NTb",
+   "quality": {"quality": {"id": 3, "name": "WEBDL-1080p", "source": "web", "resolution": 1080}, "revision": {"version": 1, "real": 0, "isRepack": false}},
+   "languages": [{"id": 1, "name": "English"}],
+   "qualityWeight": 1000, "downloadId": "QB123", "customFormats": [], "customFormatScore": 0,
+   "indexerFlags": 0, "releaseType": "multiEpisode", "rejections": []},
+  {"id": 2, "path": "/downloads/The.Expanse.S01E05E06.1080p/sample.mkv",
+   "relativePath": "sample.mkv", "folderName": "The.Expanse.S01E05E06.1080p",
+   "name": "sample", "size": 10485760,
+   "series": {"id": 1, "title": "The Expanse", "year": 2015},
+   "seasonNumber": 1, "episodes": [],
+   "quality": {"quality": {"id": 3, "name": "WEBDL-1080p"}, "revision": {"version": 1, "real": 0, "isRepack": false}},
+   "languages": [{"id": 1, "name": "English"}],
+   "downloadId": "QB123", "indexerFlags": 0, "releaseType": "unknown",
+   "rejections": [{"reason": "Sample", "type": "permanent"}]}
+]

@@ -1,0 +1,5 @@
+[
+ {"Id":1,"Name":"local","Type":1,"URL":"unix:///var/run/docker.sock","Status":1,"PublicURL":"","Snapshots":[{"DockerVersion":"27.3.1","RunningContainerCount":5,"StoppedContainerCount":1}]},
+ {"Id":3,"Name":"pi","Type":2,"URL":"tcp://192.168.50.50:9001","Status":2,"PublicURL":"192.168.50.50","Snapshots":[]},
+ {"Id":4,"Name":"lab","Type":2,"URL":"tcp://lab.local:9001","Status":1,"Snapshots":[]}
+]

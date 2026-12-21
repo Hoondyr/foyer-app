@@ -1,0 +1,32 @@
+{
+  "page": 1,
+  "pageSize": 50,
+  "totalRecords": 3,
+  "records": [
+    {
+      "movieId": 5,
+      "sourceTitle": "Dune.2021.2160p.UHD.BluRay-GROUP",
+      "quality": {"quality": {"id": 19, "name": "Bluray-2160p"}},
+      "date": "2026-12-03T10:00:00Z", "downloadId": "XYZ", "eventType": "grabbed",
+      "data": {"indexer": "Tracker", "downloadClientName": "qBit"},
+      "movie": {"id": 5, "title": "Dune", "year": 2021},
+      "id": 30
+    },
+    {
+      "movieId": 6,
+      "sourceTitle": "Untitled.Project.1080p",
+      "quality": {"quality": {"id": 7, "name": "Bluray-1080p"}},
+      "date": "2026-12-02T10:00:00Z", "eventType": "movieFileRenamed",
+      "data": {"sourcePath": "/movies/a.mkv", "path": "/movies/b.mkv"},
+      "movie": {"id": 6, "title": "Untitled Project", "year": 0},
+      "id": 31
+    },
+    {
+      "movieId": 7,
+      "sourceTitle": "Lost.Movie.720p",
+      "date": "2026-12-01T10:00:00Z", "eventType": "downloadFailed",
+      "data": {"message": "Unpacking failed", "downloadClient": "SABnzbd"},
+      "id": 32
+    }
+  ]
+}

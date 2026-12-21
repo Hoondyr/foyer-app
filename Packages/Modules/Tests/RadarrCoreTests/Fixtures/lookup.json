@@ -1,0 +1,5 @@
+[
+  {"id": 7, "title": "Dune: Part Two", "year": 2024, "tmdbId": 693134, "images": [], "titleSlug": "dune-part-two-693134"},
+  {"title": "Arrival", "year": 2016, "overview": "Linguist.", "tmdbId": 329865,
+   "images": [{"coverType": "poster", "remoteUrl": "https://image.tmdb.org/a.jpg"}], "titleSlug": "arrival-329865", "folder": "Arrival (2016)"}
+]

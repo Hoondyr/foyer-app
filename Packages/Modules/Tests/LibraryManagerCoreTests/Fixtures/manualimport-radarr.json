@@ -1,0 +1,9 @@
+[
+  {"id": 1, "path": "/downloads/Dune.2021.2160p/Dune.2021.2160p.mkv", "relativePath": "Dune.2021.2160p.mkv",
+   "folderName": "Dune.2021.2160p", "name": "Dune.2021.2160p", "size": 32212254720,
+   "movie": {"id": 7, "title": "Dune", "year": 2021},
+   "releaseGroup": "FLUX",
+   "quality": {"quality": {"id": 19, "name": "WEBDL-2160p"}, "revision": {"version": 1, "real": 0, "isRepack": false}},
+   "languages": [{"id": 1, "name": "English"}, {"id": 2, "name": "French"}],
+   "downloadId": "QB999", "indexerFlags": 0, "rejections": ["Not an upgrade"]}
+]

@@ -1,0 +1,1 @@
+{"page":1,"perPage":500,"totalItems":-1,"totalPages":-1,"items":[{"id":"cs1","system":"sys1nas","type":"1m","created":"2026-12-12 21:58:00.000Z","stats":[{"n":"sonarr","c":1.2,"m":310.5,"b":[1200,5600]},{"n":"radarr","c":0.8,"m":280,"ns":0.1,"nr":0.2}]}]}

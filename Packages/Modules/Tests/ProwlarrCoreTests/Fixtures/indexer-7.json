@@ -1,0 +1,2 @@
+{"id": 7, "name": "NZBgeek", "enable": true, "redirect": false, "protocol": "usenet", "privacy": "private", "priority": 10,
+ "definitionName": "nzbgeek", "tags": [1], "fields": [{"name": "apiKey", "value": "secret"}], "implementation": "Newznab", "configContract": "NewznabSettings"}

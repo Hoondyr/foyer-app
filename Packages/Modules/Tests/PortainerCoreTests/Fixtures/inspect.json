@@ -1,0 +1,9 @@
+{"Id":"a1","Name":"/sonarr","Created":"2026-12-10T08:00:00.123456789Z","Path":"/init","Args":[],
+ "State":{"Status":"running","Running":true,"Paused":false,"Restarting":false,"ExitCode":0,"StartedAt":"2026-12-10T08:00:01.5Z","FinishedAt":"0001-01-01T00:00:00Z","Health":{"Status":"healthy","FailingStreak":0}},
+ "Image":"sha256:deadbeef","RestartCount":0,
+ "HostConfig":{"RestartPolicy":{"Name":"unless-stopped","MaximumRetryCount":0}},
+ "Mounts":[{"Type":"bind","Source":"/srv/sonarr","Destination":"/config","RW":true},{"Type":"volume","Name":"media","Source":"/var/lib/docker/volumes/media/_data","Destination":"/tv","RW":false}],
+ "Config":{"Hostname":"sonarr","Image":"lscr.io/linuxserver/sonarr:latest","Env":["PUID=1000","TZ=Europe/Amsterdam","EMPTY=","URL=http://x?a=b"],"Cmd":null,
+   "Labels":{"com.docker.compose.project":"media","a.label":"1"}},
+ "NetworkSettings":{"Ports":{"8989/tcp":[{"HostIp":"0.0.0.0","HostPort":"8989"}],"9898/tcp":null},
+   "Networks":{"media_default":{"IPAddress":"172.18.0.5","Gateway":"172.18.0.1","MacAddress":"02:42:ac:12:00:05"}}}}

@@ -1,0 +1,18 @@
+{
+  "pageInfo": {"pages": 3, "pageSize": 20, "results": 45, "page": 1},
+  "results": [
+    {"id": 12, "status": 1, "type": "movie", "is4k": false, "createdAt": "2026-12-20T18:00:00.000Z", "updatedAt": "2026-12-20T18:00:00.000Z",
+     "requestedBy": {"id": 3, "displayName": "Alex", "avatar": "/avatarproxy/3", "email": "a@example.test"},
+     "modifiedBy": null, "seasons": [], "profileName": "HD-1080p",
+     "media": {"id": 40, "mediaType": "movie", "tmdbId": 945961, "tvdbId": null, "status": 2, "status4k": 1, "serviceId": null, "externalServiceId": null}},
+    {"id": 11, "status": 9, "type": "movie", "is4k": true, "createdAt": "2026-12-19T10:00:00Z", "updatedAt": "2026-12-19T11:00:00Z",
+     "requestedBy": {"id": 1, "displayName": "", "username": "owner"},
+     "media": {"id": 39, "mediaType": "movie", "tmdbId": 1000, "status": 3}},
+    {"id": 10, "status": 2, "type": "tv", "is4k": false, "createdAt": "2026-12-18T09:00:00Z", "updatedAt": "2026-12-18T09:30:00Z",
+     "requestedBy": {"id": 4, "displayName": "Sam"}, "modifiedBy": {"id": 1, "displayName": "Owner"},
+     "seasons": [{"id": 1, "seasonNumber": 2, "status": 2}, {"id": 2, "seasonNumber": 1, "status": 2}],
+     "media": {"id": 38, "mediaType": "tv", "tmdbId": 95396, "tvdbId": 371980, "status": 3, "status4k": 1, "serviceId": 0, "externalServiceId": 17,
+               "seasons": [{"seasonNumber": 1, "status": 5}, {"seasonNumber": 2, "status": 3}]}}
+  ],
+  "serviceErrors": {"radarr": [], "sonarr": []}
+}

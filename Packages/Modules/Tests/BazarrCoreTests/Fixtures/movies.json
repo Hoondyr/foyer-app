@@ -1,0 +1,7 @@
+{"data": [{"radarrId": 7, "title": "Dune", "profileId": 2, "monitored": true,
+  "subtitles": [
+    {"name": "English", "code2": "en", "code3": "eng", "path": "/movies/Dune/Dune.en.srt", "forced": false, "hi": false, "file_size": 81234},
+    {"name": "Spanish", "code2": "es", "code3": "spa", "path": null, "forced": false, "hi": false, "file_size": null, "embedded_track_id": 3}
+  ],
+  "missing_subtitles": [{"name": "French", "code2": "fr", "code3": "fra", "forced": true, "hi": false}],
+  "audio_language": [{"name": "English", "code2": "en", "code3": "eng"}], "tags": []}], "total": 1}

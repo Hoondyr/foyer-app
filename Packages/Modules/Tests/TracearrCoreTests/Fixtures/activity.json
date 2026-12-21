@@ -1,0 +1,7 @@
+{"period":"month","range":{"start":"2026-11-20T10:00:00.000Z","end":"2026-12-20T10:00:00.000Z"},
+"plays":[{"date":"2026-12-18","count":4},{"date":"2026-12-19","count":"7"},{"date":"2026-12-20T00:00:00","count":0}],
+"concurrent":[{"date":"2026-12-19","total":2,"direct":1,"directStream":0,"transcode":1,"audioTranscode":0}],
+"byDayOfWeek":[{"day":0,"name":"Sun","count":3},{"day":1,"name":"Mon","count":8}],
+"byHourOfDay":[{"hour":0,"count":1},{"hour":21,"count":9}],
+"platforms":[{"platform":"Android TV","count":12},{"platform":null,"count":2}],
+"quality":{"directPlay":10,"directStream":3,"transcode":2,"audioTranscode":1,"total":16,"directPlayPercent":63,"directStreamPercent":19,"transcodePercent":13,"audioTranscodePercent":6}}

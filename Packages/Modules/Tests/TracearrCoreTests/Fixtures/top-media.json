@@ -1,0 +1,4 @@
+{"data":[
+{"media_id":"0b5c2f0e-0000-4000-8000-000000000001","media_type":"movie","title":"Inception","year":2010,"imdb_id":"tt1375666","tmdb_id":27205,"tvdb_id":null,"plays":"5","watch_time_ms":"31000000","unique_users":3,"last_watched_day":"2026-12-19"},
+{"media_id":"0b5c2f0e-0000-4000-8000-000000000002","media_type":"movie","title":"Arrival","year":null,"imdb_id":null,"tmdb_id":null,"tvdb_id":null,"plays":2,"watch_time_ms":14000000,"unique_users":1,"last_watched_day":"2026-12-02"}
+],"meta":{"nextCursor":"abc","pageSize":5}}

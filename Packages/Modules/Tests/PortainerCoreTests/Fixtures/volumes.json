@@ -1,0 +1,1 @@
+{"Volumes":[{"Name":"sonarr_config","Driver":"local","Mountpoint":"/var/lib/docker/volumes/sonarr_config/_data","CreatedAt":"2026-12-01T10:00:00Z","Labels":null},{"Name":"orphan","Driver":"local","Mountpoint":"/x","CreatedAt":"2026-11-01T10:00:00Z"}],"Warnings":null}

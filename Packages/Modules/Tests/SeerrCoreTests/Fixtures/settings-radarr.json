@@ -1,0 +1,1 @@
+[{"id": 0, "name": "Radarr", "hostname": "Radarr.Local", "port": 7878, "apiKey": "x", "useSsl": false, "baseUrl": "/radarr", "is4k": false, "isDefault": true}]

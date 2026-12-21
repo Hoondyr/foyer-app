@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "artistMetadataId": 11,
+    "status": "continuing",
+    "ended": false,
+    "artistName": "Björk",
+    "foreignArtistId": "87c5dedd-371d-4a53-9f7f-80522fb7f3cb",
+    "overview": "Icelandic singer.",
+    "artistType": "Person",
+    "disambiguation": "",
+    "images": [
+      {"url": "/MediaCover/1/poster.jpg?lastWrite=638", "coverType": "poster", "extension": ".jpg", "remoteUrl": "https://assets.fanart.tv/p.jpg"},
+      {"url": "/MediaCover/1/fanart.jpg?lastWrite=638", "coverType": "fanart", "extension": ".jpg"}
+    ],
+    "path": "/music/Björk",
+    "qualityProfileId": 2,
+    "metadataProfileId": 1,
+    "monitored": true,
+    "monitorNewItems": "new",
+    "genres": ["Electronic", "Art Pop"],
+    "cleanName": "bjork",
+    "sortName": "bjork",
+    "tags": [3],
+    "added": "2025-03-01T10:00:00Z",
+    "ratings": {"votes": 10, "value": 8.6},
+    "statistics": {"albumCount": 10, "trackFileCount": 95, "trackCount": 120, "totalTrackCount": 140, "sizeOnDisk": 3221225472, "percentOfTracks": 79.1}
+  },
+  {
+    "id": 2,
+    "status": "deleted",
+    "artistName": "Aphex Twin",
+    "foreignArtistId": "f22942a1-6f70-4f48-866e-238cb2308fbd",
+    "qualityProfileId": 1,
+    "metadataProfileId": 1,
+    "monitored": false,
+    "monitorNewItems": "somethingNew",
+    "images": null,
+    "tags": []
+  }
+]

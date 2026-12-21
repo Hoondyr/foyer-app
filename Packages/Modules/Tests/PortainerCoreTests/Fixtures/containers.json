@@ -1,0 +1,13 @@
+[
+ {"Id":"a1","Names":["/sonarr"],"Image":"lscr.io/linuxserver/sonarr:latest","State":"running","Status":"Up 3 days (healthy)","Created":1733900000,
+  "Labels":{"com.docker.compose.project":"media","com.docker.compose.service":"sonarr"},"ImageID":"sha256:img1",
+  "Mounts":[{"Type":"volume","Name":"sonarr_config","Destination":"/config"},{"Type":"bind","Source":"/data","Destination":"/data"}],
+  "NetworkSettings":{"Networks":{"media_default":{"IPAddress":"172.18.0.2"},"proxy":{"IPAddress":"172.20.0.5"}}},
+  "Ports":[{"IP":"0.0.0.0","PrivatePort":8989,"PublicPort":8989,"Type":"tcp"},{"IP":"::","PrivatePort":8989,"PublicPort":8989,"Type":"tcp"}]},
+ {"Id":"b2","Names":["/radarr"],"Image":"lscr.io/linuxserver/radarr:latest","State":"running","Status":"Up 3 days (unhealthy)","Created":1733900100,
+  "Labels":{"com.docker.compose.project":"media"},"Ports":[]},
+ {"Id":"c3","Names":["/backup"],"Image":"restic/restic","State":"exited","Status":"Exited (1) 2 hours ago","Created":1733800000,"Labels":{},"Ports":[]},
+ {"Id":"d4","Names":["/portainer"],"Image":"portainer/portainer-ce:2.27.3","State":"running","Status":"Up 5 days","Created":1733700000,"Labels":{},"Ports":[{"PrivatePort":9000,"Type":"tcp"}]},
+ {"Id":"e5","Names":["/old-job"],"Image":"alpine","State":"exited","Status":"Exited (0) 3 days ago","Created":1733600000,"Labels":{"com.docker.compose.project":"tools"},"Ports":[]},
+ {"Id":"f6","Names":["/weird"],"Image":"x","State":"hibernating","Status":"???","Created":1733500000}
+]

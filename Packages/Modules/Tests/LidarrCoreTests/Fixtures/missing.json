@@ -1,0 +1,6 @@
+{"page": 1, "pageSize": 50, "sortKey": "releaseDate", "sortDirection": "descending", "totalRecords": 2, "records": [
+  {"id": 7, "title": "Rainbow", "artistId": 3, "monitored": true, "albumType": "Album", "releaseDate": "2017-08-11T00:00:00Z",
+   "images": [], "statistics": {"trackFileCount": 0, "trackCount": 14, "totalTrackCount": 14, "sizeOnDisk": 0},
+   "artist": {"id": 3, "artistName": "Kesha", "monitored": true}},
+  {"id": 8, "title": "Untitled", "artistId": 3, "monitored": true, "albumType": "Single", "images": [], "artist": {"id": 3, "artistName": "Kesha"}}
+]}

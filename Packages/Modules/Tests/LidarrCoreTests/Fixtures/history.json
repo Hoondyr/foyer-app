@@ -1,0 +1,19 @@
+{
+  "page": 1, "pageSize": 50, "sortKey": "date", "sortDirection": "descending", "totalRecords": 2,
+  "records": [
+    {
+      "id": 500, "albumId": 3, "artistId": 1, "trackId": 30, "sourceTitle": "Bjork - Homogenic (1997) [FLAC]",
+      "quality": {"quality": {"id": 6, "name": "FLAC"}, "revision": {"version": 1}}, "qualityCutoffNotMet": false,
+      "date": "2026-12-11T09:00:00Z", "downloadId": "ABC", "eventType": "trackFileImported",
+      "data": {"droppedPath": "/downloads/x.flac", "importedPath": "/music/Björk/Homogenic/01 Hunter.flac", "downloadClient": "qBittorrent"},
+      "artist": {"id": 1, "artistName": "Björk"}, "album": {"id": 3, "title": "Homogenic"}, "track": {"id": 30, "title": "Hunter"}
+    },
+    {
+      "id": 501, "albumId": 3, "artistId": 1, "sourceTitle": "Bjork - Homogenic (1997) [FLAC]",
+      "quality": {"quality": {"id": 6, "name": "FLAC"}},
+      "date": "2026-12-11T08:00:00Z", "eventType": "grabbed",
+      "data": {"indexer": "Redacted"},
+      "artist": {"id": 1, "artistName": "Björk"}, "album": {"id": 3, "title": "Homogenic"}
+    }
+  ]
+}

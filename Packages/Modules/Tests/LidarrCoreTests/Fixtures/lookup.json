@@ -1,0 +1,6 @@
+[
+  {"artistName": "Sigur Rós", "foreignArtistId": "f6f2", "overview": "Band.", "artistType": "Group", "disambiguation": "Icelandic band",
+   "images": [{"coverType": "poster", "remoteUrl": "https://assets/p.jpg"}], "remotePoster": "https://assets/p.jpg", "links": [], "genres": ["Post-Rock"]},
+  {"id": 4, "artistName": "Björk", "foreignArtistId": "87c5", "disambiguation": "", "images": []},
+  {"artistName": "Broken", "images": []}
+]

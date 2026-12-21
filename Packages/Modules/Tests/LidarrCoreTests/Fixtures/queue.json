@@ -1,0 +1,16 @@
+{
+  "page": 1, "pageSize": 500, "sortKey": "timeleft", "sortDirection": "ascending", "totalRecords": 2,
+  "records": [
+    {
+      "id": 77, "artistId": 1, "albumId": 9, "title": "Bjork-Fossora-2022-FLAC", "size": 1000, "sizeleft": 250,
+      "timeleft": "00:05:00", "status": "downloading", "trackedDownloadStatus": "ok", "trackedDownloadState": "downloading",
+      "statusMessages": [], "downloadId": "ABC", "protocol": "torrent",
+      "artist": {"id": 1, "artistName": "Björk"},
+      "album": {"id": 9, "title": "Fossora", "artistId": 1}
+    },
+    {
+      "id": 78, "title": "Unknown.Release.2024", "size": 500, "sizeleft": 0, "status": "completed",
+      "trackedDownloadState": "importPending", "statusMessages": null, "downloadId": "DEF"
+    }
+  ]
+}

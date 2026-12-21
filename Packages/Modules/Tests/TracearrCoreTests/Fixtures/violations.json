@@ -1,0 +1,10 @@
+{"data":[
+ {"id":"c7e1f9a3-5d2b-4c8e-a1f6-3b9d7e2c5a84","severity":"high","created_at":"2026-10-06T10:00:05.000Z","acknowledged_at":null,"session_id":"0f4d2a6e-8b1c-4e3f-9a7d-6c5b4a3f2e1d",
+  "rule":{"id":"2a8f4c6e-1b3d-4e5f-9c7a-8d6b5e4f3a21","name":"Too many streams"},"server":{"id":"5c1a4c1e-0b2d-4f6a-9d3e-2b7c8f9a1d20","name":"Jellyfin","type":"jellyfin"},
+  "user":{"id":"9b2d4f6e-8a0c-4e1f-b3d5-7a9c1e3f5b70","server_user_id":"7d3b9f1e-4a6c-4d2e-8b5f-1c9a7e3d5b60","username":"Alice","thumb_url":null,"avatar_url":null},
+  "data":{"ruleName":"Too many streams","mediaTitle":"Inception","ipAddress":"203.0.113.9","matchedGroups":[0]}},
+ {"id":"d8f2a0b4-5d2b-4c8e-a1f6-3b9d7e2c5a84","severity":"surprising","created_at":"2026-10-04T08:00:00Z","acknowledged_at":"2026-10-04T09:00:00Z","session_id":null,
+  "rule":{"id":"3b9a5d7f-1b3d-4e5f-9c7a-8d6b5e4f3a21","name":"Inactive account"},"server":{"id":"5c1a4c1e-0b2d-4f6a-9d3e-2b7c8f9a1d20","name":"Jellyfin","type":"jellyfin"},
+  "user":{"id":"8a1c3e5f-8a0c-4e1f-b3d5-7a9c1e3f5b70","server_user_id":"6c2a8e0d-4a6c-4d2e-8b5f-1c9a7e3d5b60","username":"bob","thumb_url":null,"avatar_url":null},
+  "data":{}}
+],"meta":{"nextCursor":null,"pageSize":50}}

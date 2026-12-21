@@ -1,0 +1,29 @@
+{
+  "name": "Foyer",
+  "subtitle": "Manage a self-hosted media server",
+  "description": "The AltStore source for Foyer, a native iOS app for Sonarr, Radarr, Lidarr, Bazarr, Prowlarr, Seerr, Tracearr, Beszel, Portainer and SSH.",
+  "iconURL": "https://raw.githubusercontent.com/Hoondyr/foyer-app/main/altstore/icon.png",
+  "website": "https://github.com/Hoondyr/foyer-app",
+  "tintColor": "#25977D",
+  "apps": [
+    {
+      "name": "Foyer",
+      "bundleIdentifier": "io.github.hoondyr.foyer",
+      "developerName": "Hoondyr",
+      "subtitle": "Your media server, native on iOS",
+      "localizedDescription": "Foyer manages a self-hosted media server from an iPhone or iPad. Libraries from Sonarr, Radarr and Lidarr with Bazarr subtitles; a calendar and download activity; Seerr requests, Tracearr streams and Prowlarr indexers; Beszel and Portainer machines; and an SSH terminal with server tools and snippets. Each service supports several servers with a main and a fallback address.",
+      "iconURL": "https://raw.githubusercontent.com/Hoondyr/foyer-app/main/altstore/icon.png",
+      "tintColor": "#25977D",
+      "category": "utilities",
+      "screenshots": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Foyer connects to Sonarr, Radarr and other services on your local network."
+        }
+      },
+      "versions": []
+    }
+  ],
+  "news": []
+}

@@ -1,0 +1,5 @@
+{"id":"0b5c2f0e-0000-4000-8000-000000000001","media_type":"movie","title":"Inception","year":2010,"imdb_id":"tt1375666","tmdb_id":27205,"tvdb_id":null,"genres":["Sci-Fi"],"show_media_id":null,"merged_ids":[],
+"availability":[
+{"server_id":"7a1c0a4e-0000-4000-8000-000000000009","server_type":"plex","library_id":"1","rating_key":"999","added_at":"2026-01-01T00:00:00Z","removed_at":"2026-02-01T00:00:00Z","video_resolution":null,"file_size":null,"versions":[]},
+{"server_id":"7a1c0a4e-0000-4000-8000-000000000001","server_type":"jellyfin","library_id":"f1","rating_key":"a1b2c3","added_at":"2026-01-01T00:00:00Z","removed_at":null,"video_resolution":"1080p","file_size":"123","versions":[]}
+]}

@@ -1,0 +1,162 @@
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+    # Docs-only commits skip the (costly) macOS run. Tag pushes ignore path filters.
+    paths-ignore: ["docs/**", "**/*.md", "altstore/**"]
+  pull_request:
+    paths-ignore: ["docs/**", "**/*.md", "altstore/**"]
+  workflow_dispatch:
+
+# SwiftTerm runs a build plugin (SwiftTermBuildInfoPlugin: build info and a terminfo table).
+# CI has no one to click "Trust", so every xcodebuild skips plugin validation.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # A new push waits for the running build instead of cancelling it, so no nearly done run is lost.
+  # GitHub keeps one waiting run per branch, so pushes in a row still collapse into one.
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    # "[skip tests]" in the commit message skips this job, for a quick build of a small visual
+    # tweak.
+    if: ${{ !contains(github.event.head_commit.message, '[skip tests]') }}
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Pick simulator
+        run: |
+          DEST="$(scripts/sim-destination.sh)"
+          echo "Using $DEST"
+          echo "DEST=$DEST" >> "$GITHUB_ENV"
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: .spm
+          key: spm-${{ runner.os }}-${{ hashFiles('Packages/Modules/Package.swift', 'project.yml') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      - name: Test Modules package in Release
+        # One Release pass runs every package test, because the app ships optimised and some bugs
+        # only show in optimised builds. The app tests below build in Debug.
+        working-directory: Packages/Modules
+        run: |
+          set -o pipefail
+          xcodebuild test -skipPackagePluginValidation -scheme Modules-Package -destination "$DEST" -configuration Release ENABLE_TESTABILITY=YES \
+            -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/.spm" \
+            | { command -v xcbeautify >/dev/null && xcbeautify || cat; }
+
+      - name: Test app
+        run: |
+          set -o pipefail
+          xcodebuild test -skipPackagePluginValidation -project Foyer.xcodeproj -scheme Foyer -destination "$DEST" -clonedSourcePackagesDirPath .spm | { command -v xcbeautify >/dev/null && xcbeautify || cat; }
+
+  ipa:
+    name: Unsigned IPA
+    # Builds alongside the Test job. A red Test job still marks the run failed; only install IPAs
+    # from green runs.
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: .spm
+          key: spm-${{ runner.os }}-${{ hashFiles('Packages/Modules/Package.swift', 'project.yml') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      - name: Build unsigned app
+        run: |
+          set -o pipefail
+          # A release tag (v1.2.0) sets the app's version, and the run number its build number,
+          # so the IPA matches its entry in the AltStore source.
+          VERSION_FLAGS=()
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION_FLAGS=(MARKETING_VERSION="${GITHUB_REF_NAME#v}" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER")
+          fi
+          xcodebuild build -skipPackagePluginValidation \
+            -project Foyer.xcodeproj \
+            -scheme Foyer \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            -clonedSourcePackagesDirPath .spm \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" "${VERSION_FLAGS[@]}" \
+            | { command -v xcbeautify >/dev/null && xcbeautify || cat; }
+
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Foyer.app Payload/
+          zip -qry Foyer.ipa Payload
+
+      - name: Verify IPA
+        run: scripts/verify-ipa.sh Foyer.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Foyer-ipa
+          path: Foyer.ipa
+          retention-days: 30
+
+  release:
+    name: GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    # Needs both: a release only goes out when the tests passed too.
+    needs: [test, ipa]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: Foyer-ipa
+          path: dist
+      - name: Publish release with the IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/Foyer.ipa --repo "$GITHUB_REPOSITORY" --title "Foyer $GITHUB_REF_NAME" --generate-notes
+      - name: Add the release to the AltStore source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          NOTES="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json body --jq .body)"
+          python3 scripts/update-altstore-source.py --ipa dist/Foyer.ipa --version "$VERSION" --build "$GITHUB_RUN_NUMBER" \
+            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/Foyer.ipa" --notes "$NOTES"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add altstore/source.json
+          # altstore/ is in paths-ignore, so this commit starts no build.
+          git commit -m "AltStore source: Foyer $VERSION"
+          git push origin HEAD:main

@@ -1,0 +1,1 @@
+{"page":1,"perPage":500,"totalItems":-1,"totalPages":-1,"items":[{"id":"a1","system":"sys1nas","user":"u1","name":"CPU","value":80,"min":10,"triggered":false},{"id":"a2","system":"sys1nas","name":"Status","triggered":true}]}

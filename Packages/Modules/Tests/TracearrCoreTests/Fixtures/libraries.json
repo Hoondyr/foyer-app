@@ -1,0 +1,6 @@
+{"data":[
+{"server_id":"7a1c0a4e-0000-4000-8000-000000000001","server_type":"jellyfin","library_id":"f1","item_count":812,"movie_count":812,"episode_count":0,"show_count":0,"track_count":0,"total_file_size":"4398046511104","resolutions":{"4k":120,"1080p":650,"720p":42}},
+{"server_id":"7a1c0a4e-0000-4000-8000-000000000001","server_type":"jellyfin","library_id":"f2","item_count":3100,"movie_count":0,"episode_count":3000,"show_count":100,"track_count":0,"total_file_size":2199023255552,"resolutions":{"1080p":2900,"sd":200}},
+{"server_id":"7a1c0a4e-0000-4000-8000-000000000001","server_type":"jellyfin","library_id":"f3","item_count":40,"movie_count":40,"episode_count":0,"show_count":0,"track_count":0,"total_file_size":0,"resolutions":{}},
+{"server_id":"7a1c0a4e-0000-4000-8000-000000000001","server_type":"jellyfin","library_id":"f4","item_count":0,"movie_count":0,"episode_count":0,"show_count":0,"track_count":0,"total_file_size":0,"resolutions":{}}
+]}

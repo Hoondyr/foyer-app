@@ -1,0 +1,19 @@
+[
+  {
+    "id": 11, "artistId": 3, "albumId": 7,
+    "path": "/music/Kesha/Rainbow (2017)/01 - Bastards.flac",
+    "size": 31457280, "dateAdded": "2026-11-02T10:00:00Z",
+    "releaseGroup": "GRP", "sceneName": "",
+    "quality": {"quality": {"id": 6, "name": "FLAC"}, "revision": {"version": 1, "real": 0, "isRepack": false}},
+    "qualityWeight": 600, "customFormats": [], "customFormatScore": 0, "indexerFlags": 0,
+    "mediaInfo": {"audioChannels": 2, "audioBitRate": "1411 kbps", "audioCodec": "FLAC", "audioBits": "16bit", "audioSampleRate": "44.1kHz"},
+    "qualityCutoffNotMet": false,
+    "audioTags": {"title": "Bastards"}
+  },
+  {
+    "id": 12, "artistId": 3, "albumId": 7,
+    "path": "/music/Kesha/Rainbow (2017)/02 - Let 'Em Talk.mp3",
+    "size": 9000000,
+    "quality": {"quality": {"id": 4, "name": "MP3-320"}, "revision": {"version": 2, "real": 0, "isRepack": false}}
+  }
+]

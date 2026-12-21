@@ -1,0 +1,6 @@
+{"page":1,"perPage":500,"totalItems":-1,"totalPages":-1,"items":[
+ {"collectionId":"2hz5ncl8tizk5nx","collectionName":"systems","id":"sys1nas","name":"nas","status":"up","host":"192.168.50.101","port":"45876","users":["u1"],"created":"2026-01-02 10:00:00.000Z","updated":"2026-12-12 21:59:30.123Z",
+  "info":{"h":"mediaserver","c":8,"t":16,"m":"AMD Ryzen 7 5700G","u":1036800,"cpu":31.2,"mp":64.5,"dp":78.1,"bb":125000,"v":"0.21.2","dt":54.0,"la":[1.2,0.9,0.7],"efs":{"media":81.3},"sv":[120,1],"pu":[4,1],"cn":[23,1]}},
+ {"collectionId":"2hz5ncl8tizk5nx","collectionName":"systems","id":"sys2pi","name":"backup-pi","status":"down","host":"192.168.50.50","port":"45876","info":{"u":0,"cpu":0,"mp":0,"dp":0,"v":"0.20.0"},"updated":"2026-12-12 21:45:00.000Z"},
+ {"collectionId":"2hz5ncl8tizk5nx","collectionName":"systems","id":"sys3new","name":"lab","status":"rebooting","host":"lab.local","port":"45876","info":{},"updated":""}
+]}

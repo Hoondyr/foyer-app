@@ -1,0 +1,9 @@
+[
+  {"id": 5, "title": "The Expanse", "year": 2015, "overview": "Space.", "tvdbId": 280619, "status": "ended",
+   "images": [{"coverType": "poster", "remoteUrl": "https://artworks.thetvdb.com/p1.jpg"}],
+   "seasons": [{"seasonNumber": 1, "monitored": true}], "titleSlug": "the-expanse"},
+  {"title": "Andor", "year": 2022, "overview": "Rebels.", "tvdbId": 393189, "status": "ended",
+   "images": [{"coverType": "poster", "remoteUrl": "https://artworks.thetvdb.com/a.jpg"}],
+   "seasons": [{"seasonNumber": 1, "monitored": false}, {"seasonNumber": 2, "monitored": false}],
+   "titleSlug": "andor", "folder": "Andor", "ratings": {"votes": 10, "value": 8.4}}
+]

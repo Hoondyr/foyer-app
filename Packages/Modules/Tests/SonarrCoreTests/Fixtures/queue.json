@@ -1,0 +1,9 @@
+{"page": 1, "pageSize": 500, "totalRecords": 2, "records": [
+  {"id": 31, "downloadId": "SABnzbd_nzo_abc", "seriesId": 1, "episodeId": 12, "title": "The.Expanse.S01E02.1080p", "status": "downloading", "trackedDownloadState": "downloading",
+   "size": 100.0, "sizeleft": 25.0, "timeleft": "00:12:34", "statusMessages": [],
+   "series": {"id": 1, "title": "The Expanse", "status": "ended", "images": [], "seasons": [], "monitored": true, "qualityProfileId": 4, "tvdbId": 280619},
+   "episode": {"id": 12, "seriesId": 1, "seasonNumber": 1, "episodeNumber": 2, "title": "The Big Empty", "hasFile": false, "monitored": true}},
+  {"id": 32, "downloadId": "QB123", "title": "Unknown.Release", "status": "warning", "trackedDownloadState": "importPending",
+   "size": 0, "sizeleft": 0, "statusMessages": [{"title": "Unknown.Release", "messages": ["No files found are eligible for import"]}],
+   "errorMessage": null}
+]}

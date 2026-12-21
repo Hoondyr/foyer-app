@@ -1,0 +1,96 @@
+name: Foyer
+options:
+  bundleIdPrefix: io.github.hoondyr
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  Modules:
+    path: Packages/Modules
+targets:
+  Foyer:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    dependencies:
+      - package: Modules
+        product: SharedUI
+      - package: Modules
+        product: SonarrUI
+      - package: Modules
+        product: RadarrUI
+      - package: Modules
+        product: LidarrUI
+      - package: Modules
+        product: ProwlarrUI
+      - package: Modules
+        product: BazarrUI
+      - package: Modules
+        product: BeszelUI
+      - package: Modules
+        product: PortainerUI
+      - package: Modules
+        product: SSHUI
+      - package: Modules
+        product: SSHCore
+      - package: Modules
+        product: TracearrUI
+      - package: Modules
+        product: SeerrUI
+      - package: Modules
+        product: Core
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Foyer
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        NSSupportsLiveActivities: true
+        # Background refresh checks for notifications.
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - io.github.hoondyr.foyer.refresh
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: Foyer connects to Sonarr, Radarr and other services on your local network.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hoondyr.foyer
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    scheme:
+      testTargets:
+        - FoyerTests
+  FoyerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - AppTests
+    dependencies:
+      - target: Foyer
+      - package: Modules
+        product: SharedUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hoondyr.foyer.tests
+        GENERATE_INFOPLIST_FILE: YES

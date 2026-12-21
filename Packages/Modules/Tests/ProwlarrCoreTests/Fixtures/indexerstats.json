@@ -1,0 +1,7 @@
+{"id": 1, "indexers": [
+  {"indexerId": 4, "indexerName": "1337x", "averageResponseTime": 640, "averageGrabResponseTime": 300, "numberOfQueries": 120, "numberOfGrabs": 9,
+   "numberOfRssQueries": 400, "numberOfAuthQueries": 0, "numberOfFailedQueries": 2, "numberOfFailedGrabs": 1, "numberOfFailedRssQueries": 3, "numberOfFailedAuthQueries": 0},
+  {"indexerId": 7, "indexerName": "NZBgeek", "averageResponseTime": 210, "numberOfQueries": 500, "numberOfGrabs": 40}
+ ],
+ "userAgents": [{"userAgent": "Sonarr", "numberOfQueries": 300, "numberOfGrabs": 20}],
+ "hosts": [{"host": "sonarr", "numberOfQueries": 300, "numberOfGrabs": 20}, {"numberOfQueries": 1}]}

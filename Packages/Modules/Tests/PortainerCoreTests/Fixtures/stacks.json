@@ -1,0 +1,6 @@
+[
+  {"Id": 2, "Name": "media", "Type": 2, "EndpointId": 3, "Status": 1, "Env": [{"name": "TZ", "value": "Europe/Amsterdam"}, {"name": "PUID", "value": "1000"}], "GitConfig": null, "Option": {"Prune": true}, "CreationDate": 1765000000, "UpdateDate": 1765600000, "ProjectPath": "/data/compose/2"},
+  {"Id": 5, "Name": "tools", "Type": 2, "EndpointId": 3, "Status": 2, "Env": [], "GitConfig": {"URL": "https://github.com/me/tools.git", "ReferenceName": "refs/heads/main", "ConfigFilePath": "docker-compose.yml", "ConfigHash": "abc", "Authentication": {"Username": "me", "Password": ""}}, "Option": null, "CreationDate": 1765000000, "UpdateDate": 0},
+  {"Id": 7, "Name": "bare", "Type": 2, "EndpointId": 3, "Status": 1, "Env": null, "GitConfig": null, "Option": null, "CreationDate": 1765000000},
+  {"Id": 8, "Name": "elsewhere", "Type": 2, "EndpointId": 4, "Status": 1, "Env": null}
+]
