@@ -79,4 +79,12 @@ import Testing
         #expect(SnippetShortcuts.addresses(active: away, main: main, fallback: away) == [away, main])
         #expect(SnippetShortcuts.addresses(active: main, main: main, fallback: nil) == [main])
     }
+
+    @Test func lockedPhoneRunsOnlySnippetsThatAllowIt() throws {
+        var snippet = Snippet(name: "Disk", command: "df -h")
+        #expect(throws: SnippetShortcutFailure.locked) { try SnippetShortcuts.checkLock(snippet, isUnlocked: false) }
+        #expect(throws: Never.self) { try SnippetShortcuts.checkLock(snippet, isUnlocked: true) }
+        snippet.runsWhileLocked = true
+        #expect(throws: Never.self) { try SnippetShortcuts.checkLock(snippet, isUnlocked: false) }
+    }
 }

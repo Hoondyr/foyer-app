@@ -66,8 +66,11 @@ struct SnippetEditor: View {
                     Picker("Opens In", selection: $draft.run) {
                         ForEach(SnippetRun.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
+                    if draft.run == .output {
+                        Toggle("Run While Locked", isOn: $draft.runsWhileLocked)
+                    }
                 } footer: {
-                    Text("Commands that ask for a password or other input need Terminal. Show Output snippets can also run from Shortcuts.")
+                    Text("Commands that ask for a password or other input need Terminal. Show Output snippets can also run from Shortcuts and Siri. Run While Locked lets them do that without unlocking your iPhone.")
                 }
             }
             .navigationTitle(isNew ? "New Snippet" : "Edit Snippet")

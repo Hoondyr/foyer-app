@@ -124,4 +124,29 @@ import Testing
         #expect(output.trimmed)
         #expect(output.text == "ghi\n")
     }
+
+    @Test func unreadableSnippetKeepsTheRestAndSurvivesSaving() throws {
+        let defaults = try #require(UserDefaults(suiteName: "snippets.\(UUID().uuidString)"))
+        let good = Self.snippet("Good")
+        let entry = String(decoding: try JSONEncoder().encode(good), as: UTF8.self)
+        defaults.set(Data("[{\"id\":\"odd\"},\(entry)]".utf8), forKey: SnippetStore.key)
+        let store = SnippetStore(defaults: defaults)
+        #expect(store.all() == [good])
+        store.save(Self.snippet("New"))
+        #expect(store.all().map(\.name) == ["Good", "New"])
+        let raw = String(decoding: try #require(defaults.data(forKey: SnippetStore.key)), as: UTF8.self)
+        #expect(raw.contains("\"odd\""))
+    }
+
+    /// Snippets saved before the switch existed stay readable, with it off.
+    @Test func runsWhileLockedIsOffForSavedSnippets() throws {
+        let saved = Data("""
+        {"id":"\(UUID().uuidString)","name":"Disk","command":"df -h","group":"","run":"output"}
+        """.utf8)
+        let old = try JSONDecoder().decode(Snippet.self, from: saved)
+        #expect(!old.runsWhileLocked)
+        var on = old
+        on.runsWhileLocked = true
+        #expect(try JSONDecoder().decode(Snippet.self, from: JSONEncoder().encode(on)) == on)
+    }
 }

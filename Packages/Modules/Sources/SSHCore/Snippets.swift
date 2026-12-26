@@ -1,3 +1,4 @@
+import Core
 import Foundation
 
 /// How a snippet runs when tapped.
@@ -21,6 +22,8 @@ public struct Snippet: Identifiable, Codable, Hashable, Sendable {
     /// The one host it is for, or nil for every SSH host.
     public var host: UUID?
     public var run: SnippetRun
+    /// Shortcuts and Siri may run it while the phone is locked.
+    public var runsWhileLocked = false
 
     public init(id: UUID = UUID(), name: String, command: String, group: String = "", host: UUID? = nil, run: SnippetRun = .output) {
         self.id = id
@@ -29,6 +32,18 @@ public struct Snippet: Identifiable, Codable, Hashable, Sendable {
         self.group = group
         self.host = host
         self.run = run
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        command = try c.decode(String.self, forKey: .command)
+        group = try c.decode(String.self, forKey: .group)
+        host = try c.decodeIfPresent(UUID.self, forKey: .host)
+        run = try c.decode(SnippetRun.self, forKey: .run)
+        // Missing in snippets saved before the setting existed.
+        runsWhileLocked = try c.decodeIfPresent(Bool.self, forKey: .runsWhileLocked) ?? false
     }
 }
 
@@ -42,8 +57,7 @@ public struct SnippetStore {
     }
 
     public func all() -> [Snippet] {
-        guard let data = defaults.data(forKey: Self.key) else { return [] }
-        return (try? JSONDecoder().decode([Snippet].self, from: data)) ?? []
+        saved.items
     }
 
     /// Adds the snippet, or replaces the one with the same id where it stands.
@@ -62,9 +76,12 @@ public struct SnippetStore {
     }
 
     private func write(_ list: [Snippet]) {
-        guard let data = try? JSONEncoder().encode(list) else { return }
-        defaults.set(data, forKey: Self.key)
+        var saved = saved
+        saved.items = list
+        try? saved.save(to: defaults, key: Self.key)
     }
+
+    private var saved: SavedList<Snippet> { .load(from: defaults, key: Self.key) }
 }
 
 /// A group of snippets on the Snippets screen; `title` nil for the ungrouped ones.

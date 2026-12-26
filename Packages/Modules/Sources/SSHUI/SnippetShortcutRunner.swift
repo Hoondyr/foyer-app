@@ -4,6 +4,7 @@ import Observation
 import SSHCore
 import SharedUI
 import SwiftUI
+import UIKit
 
 /// A saved snippet as the Shortcuts picker shows it.
 public struct SnippetShortcutChoice: Identifiable, Sendable {
@@ -42,8 +43,8 @@ public enum SnippetShortcutRunner {
         }
     }
 
-    /// Throws what `run` would throw before connecting (no such snippet, a Terminal snippet, no
-    /// host), so the action can ask for a host before its Live Activity starts.
+    /// Throws what `run` would throw before connecting (no such snippet, a Terminal snippet, a
+    /// locked phone, no host), so the action can ask for a host before its Live Activity starts.
     public static func check(snippet id: UUID, host picked: UUID?) throws(SnippetShortcutFailure) {
         _ = try prepare(snippet: id, host: picked)
     }
@@ -100,6 +101,8 @@ public enum SnippetShortcutRunner {
     private static func prepare(snippet id: UUID, host picked: UUID?) throws(SnippetShortcutFailure) -> Job {
         guard let snippet = SnippetStore().all().first(where: { $0.id == id }) else { throw .missingSnippet }
         guard snippet.run == .output else { throw .terminalSnippet }
+        // False once iOS has locked the files protected by the passcode.
+        try SnippetShortcuts.checkLock(snippet, isUnlocked: UIApplication.shared.isProtectedDataAvailable)
         let hostID = try SnippetShortcuts.host(for: snippet, picked: picked)
         guard let instance = sshHosts().first(where: { $0.id == hostID }) else { throw .missingHost }
         // No live route from the background: the main address first, then the fallback.

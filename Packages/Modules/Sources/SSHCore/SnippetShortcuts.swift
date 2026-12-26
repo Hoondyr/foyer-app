@@ -3,6 +3,8 @@ import Foundation
 /// Why a snippet run from Shortcuts didn't hand back its output.
 public enum SnippetShortcutFailure: Error, Equatable, Sendable {
     case missingSnippet, missingHost, terminalSnippet, needsHost
+    /// The phone is locked and the snippet doesn't allow that.
+    case locked
     /// Couldn't connect; the text says why (from the SSH client's messages).
     case connection(String)
     case exited(code: Int, tail: String)
@@ -16,6 +18,7 @@ public enum SnippetShortcutFailure: Error, Equatable, Sendable {
         case .missingHost: "That host is no longer in Foyer."
         case .terminalSnippet: "This snippet opens in the Terminal. Use Open Snippet in Foyer."
         case .needsHost: "Pick a host to run this snippet on."
+        case .locked: "Unlock your iPhone to run this snippet, or turn on Run While Locked for it in Foyer."
         case let .connection(text): text
         case let .exited(code, tail): Self.with("Exited with code \(code)", tail)
         case let .timedOut(tail): Self.with("Timed out after 10 minutes", tail)
@@ -38,6 +41,11 @@ public enum SnippetShortcuts {
         snippets
             .filter { !outputOnly || $0.run == .output }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    /// Shortcuts can run an action on a locked phone, so each snippet has to allow it.
+    public static func checkLock(_ snippet: Snippet, isUnlocked: Bool) throws(SnippetShortcutFailure) {
+        guard isUnlocked || snippet.runsWhileLocked else { throw .locked }
     }
 
     /// The host a run goes to: a host-only snippet's own host whatever was picked, else the
