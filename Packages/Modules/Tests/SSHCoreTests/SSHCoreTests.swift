@@ -22,6 +22,19 @@ private func freshDefaults() -> UserDefaults {
         #expect(!saved.contains("pw"))
     }
 
+    @Test func unreadableKeyKeepsTheRestAndSurvivesSaving() throws {
+        let defaults = freshDefaults()
+        let good = SSHKeyRecord(name: "Good", kind: .ed25519, publicKey: "ssh-ed25519 AAAA foyer", created: Date(timeIntervalSinceReferenceDate: 1000))
+        let entry = String(decoding: try JSONEncoder().encode(good), as: UTF8.self)
+        defaults.set(Data("[{\"id\":\"odd\"},\(entry)]".utf8), forKey: "ssh.keys")
+        let store = SSHKeyStore(defaults: defaults, secrets: InMemorySecretStore())
+        #expect(store.keys() == [good])
+        try store.rename(good.id, to: "Renamed")
+        #expect(store.keys().map(\.name) == ["Renamed"])
+        let raw = String(decoding: try #require(defaults.data(forKey: "ssh.keys")), as: UTF8.self)
+        #expect(raw.contains("\"odd\""))
+    }
+
     @Test func removeDeletesSecrets() throws {
         let secrets = InMemorySecretStore()
         let store = SSHKeyStore(defaults: freshDefaults(), secrets: secrets)

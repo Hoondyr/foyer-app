@@ -25,6 +25,31 @@ import Testing
         #expect(!String(decoding: raw, as: UTF8.self).contains("secret-key-123"))
     }
 
+    /// One entry this version can't read (saved by another version) must not cost the others.
+    @Test func unreadableEntryKeepsTheRestAndSurvivesSaving() throws {
+        let good = sonarr("Good")
+        let entry = String(decoding: try JSONEncoder().encode(good), as: UTF8.self)
+        defaults.set(Data("[{\"id\":\"odd\",\"kindID\":7},\(entry)]".utf8), forKey: "instances.v1")
+
+        let store = makeStore()
+        #expect(store.instances == [good])
+
+        let added = sonarr("Added")
+        try store.add(added, apiKey: "a")
+        #expect(makeStore().instances == [good, added])
+        let raw = String(decoding: try #require(defaults.data(forKey: "instances.v1")), as: UTF8.self)
+        #expect(raw.contains("\"odd\""))
+    }
+
+    @Test func unreadableDataIsKeptAsideBeforeSaving() throws {
+        defaults.set(Data("not json".utf8), forKey: "instances.v1")
+        let store = makeStore()
+        #expect(store.instances.isEmpty)
+        try store.add(sonarr(), apiKey: "a")
+        #expect(makeStore().instances.count == 1)
+        #expect(defaults.data(forKey: "instances.v1.unreadable") == Data("not json".utf8))
+    }
+
     @Test func supportsMultipleInstancesOfSameKind() throws {
         let store = makeStore()
         try store.add(sonarr("4K"), apiKey: "a")

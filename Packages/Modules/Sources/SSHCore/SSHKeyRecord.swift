@@ -58,8 +58,7 @@ public struct SSHKeyStore {
     static func passphraseAccount(_ id: UUID) -> String { "ssh.passphrase.\(id.uuidString)" }
 
     public func keys() -> [SSHKeyRecord] {
-        guard let data = defaults.data(forKey: Self.listKey) else { return [] }
-        return (try? JSONDecoder().decode([SSHKeyRecord].self, from: data)) ?? []
+        saved.items
     }
 
     /// Saves the secrets first, so a listed key always has its private half.
@@ -89,6 +88,10 @@ public struct SSHKeyStore {
     }
 
     private func save(_ records: [SSHKeyRecord]) throws {
-        defaults.set(try JSONEncoder().encode(records), forKey: Self.listKey)
+        var saved = saved
+        saved.items = records
+        try saved.save(to: defaults, key: Self.listKey)
     }
+
+    private var saved: SavedList<SSHKeyRecord> { .load(from: defaults, key: Self.listKey) }
 }

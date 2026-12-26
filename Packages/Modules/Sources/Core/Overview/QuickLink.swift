@@ -43,7 +43,15 @@ public struct QuickLink: Codable, Hashable, Identifiable, Sendable {
 /// The user's links in their order, kept in `UserDefaults`.
 public struct QuickLinkList: Codable, Equatable, Sendable {
     public static let defaultsKey = "overview.quickLinks"
-    public private(set) var links: [QuickLink] = []
+    public private(set) var links: [QuickLink] {
+        get { saved.items }
+        set { saved.items = newValue }
+    }
+    private var saved = SavedList<QuickLink>()
+
+    private enum CodingKeys: String, CodingKey {
+        case saved = "links"
+    }
 
     public init() {}
 

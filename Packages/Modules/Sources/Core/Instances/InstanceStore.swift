@@ -6,7 +6,8 @@ import Observation
 @MainActor
 @Observable
 public final class InstanceStore {
-    public private(set) var instances: [ServiceInstance]
+    public var instances: [ServiceInstance] { saved.items }
+    private var saved: SavedList<ServiceInstance>
     /// Bumps on every change, including a new API key, so screens can reload on it.
     public private(set) var revision = 0
 
@@ -18,12 +19,7 @@ public final class InstanceStore {
         self.defaults = defaults
         self.secrets = secrets
         self.key = key
-        if let data = defaults.data(forKey: key),
-           let saved = try? JSONDecoder().decode([ServiceInstance].self, from: data) {
-            instances = saved
-        } else {
-            instances = []
-        }
+        saved = .load(from: defaults, key: key)
     }
 
     public func instances(ofKind kindID: String) -> [ServiceInstance] {
@@ -32,7 +28,7 @@ public final class InstanceStore {
 
     public func add(_ instance: ServiceInstance, apiKey: String) throws {
         try secrets.setSecret(apiKey, for: instance.id.uuidString)
-        instances.append(instance)
+        saved.items.append(instance)
         try persist()
     }
 
@@ -42,13 +38,13 @@ public final class InstanceStore {
         if let apiKey {
             try secrets.setSecret(apiKey, for: instance.id.uuidString)
         }
-        instances[index] = instance
+        saved.items[index] = instance
         try persist()
     }
 
     public func remove(id: UUID) throws {
         try secrets.removeSecret(for: id.uuidString)
-        instances.removeAll { $0.id == id }
+        saved.items.removeAll { $0.id == id }
         try persist()
     }
 
@@ -58,6 +54,6 @@ public final class InstanceStore {
 
     private func persist() throws {
         revision += 1
-        defaults.set(try JSONEncoder().encode(instances), forKey: key)
+        try saved.save(to: defaults, key: key)
     }
 }

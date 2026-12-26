@@ -81,4 +81,18 @@ import Testing
         #expect(one.colorIndex == two.colorIndex)
         #expect((0..<8).contains(one.colorIndex))
     }
+
+    @Test func unreadableLinkKeepsTheRestAndSurvivesSaving() throws {
+        let defaults = try #require(UserDefaults(suiteName: "links.\(UUID().uuidString)"))
+        let good = QuickLink(name: "Good", url: URL(string: "https://good.test")!)
+        let entry = String(decoding: try JSONEncoder().encode(good), as: UTF8.self)
+        defaults.set(Data("{\"links\":[{\"id\":\"odd\"},\(entry)]}".utf8), forKey: QuickLinkList.defaultsKey)
+        var list = QuickLinkList.load(from: defaults)
+        #expect(list.links == [good])
+        list.add(QuickLink(name: "New", url: URL(string: "https://new.test")!))
+        list.save(to: defaults)
+        #expect(QuickLinkList.load(from: defaults).links.map(\.name) == ["Good", "New"])
+        let raw = String(decoding: try #require(defaults.data(forKey: QuickLinkList.defaultsKey)), as: UTF8.self)
+        #expect(raw.contains("\"odd\""))
+    }
 }
