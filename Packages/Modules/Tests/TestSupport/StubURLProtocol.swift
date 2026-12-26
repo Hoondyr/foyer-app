@@ -9,6 +9,8 @@ public final class StubURLProtocol: URLProtocol, @unchecked Sendable {
     public enum Reply: Sendable {
         case response(status: Int, body: Data, headers: [String: String] = [:])
         case failure(URLError)
+        /// A 302 whose next request carries everything the first one had.
+        case redirect(to: URL)
     }
 
     public typealias Handler = @Sendable (URLRequest) -> Reply
@@ -25,10 +27,10 @@ public final class StubURLProtocol: URLProtocol, @unchecked Sendable {
         lock.withLock { requests[host] ?? [] }
     }
 
-    public static func session() -> URLSession {
+    public static func session(delegate: (any URLSessionDelegate)? = nil) -> URLSession {
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [StubURLProtocol.self]
-        return URLSession(configuration: config)
+        return URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
     }
 
     override public class func canInit(with request: URLRequest) -> Bool { true }
@@ -56,6 +58,11 @@ public final class StubURLProtocol: URLProtocol, @unchecked Sendable {
             client?.urlProtocolDidFinishLoading(self)
         case let .failure(error):
             client?.urlProtocol(self, didFailWithError: error)
+        case let .redirect(target):
+            var next = request
+            next.url = target
+            let response = HTTPURLResponse(url: request.url!, statusCode: 302, httpVersion: "HTTP/1.1", headerFields: ["Location": target.absoluteString])!
+            client?.urlProtocol(self, wasRedirectedTo: next, redirectResponse: response)
         }
     }
 

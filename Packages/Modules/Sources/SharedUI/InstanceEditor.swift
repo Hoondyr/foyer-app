@@ -144,6 +144,8 @@ public struct InstanceEditor: View {
                         Text("Enter a username below.")
                     } else if isSSH {
                         Text("A host name or IP address, with :port when it isn't \(mode.kind.defaultPort ?? 22).")
+                    } else if let normalizedURL, ServerURL.isExposed(normalizedURL) {
+                        exposedWarning
                     } else {
                         Text("A LAN address like \(addressPrompt) or an HTTPS address with a path both work.")
                     }
@@ -158,6 +160,8 @@ public struct InstanceEditor: View {
                 } footer: {
                     if fallback == .invalid {
                         Text("That doesn't look like a valid address.").foregroundStyle(.red)
+                    } else if let fallbackURLValue, ServerURL.isExposed(fallbackURLValue) {
+                        exposedWarning
                     } else {
                         Text("Used when the address above doesn't answer, for example a VPN or reverse-proxy address.")
                     }
@@ -269,6 +273,13 @@ public struct InstanceEditor: View {
                     ?? InstanceLinks.defaults(for: mode.kind, among: environment.instances.instances)
             }
         }
+    }
+
+    /// Under a plain http address that isn't a home or VPN one.
+    private var exposedWarning: some View {
+        Label("This address isn't encrypted, so others on the way can read your \(mode.kind.signIn == .emailPassword && usesPassword ? "password" : "API key"). Use https or a VPN address. You can ignore this if the name only works at home.",
+              systemImage: "exclamationmark.triangle.fill")
+            .foregroundStyle(.orange)
     }
 
     /// Username, the key (from the SSH module) and the Machine picker.

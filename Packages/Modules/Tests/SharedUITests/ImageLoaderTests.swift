@@ -25,6 +25,11 @@ import UIKit
         }
     }
 
+    /// Poster requests carry the server's key, so a redirect elsewhere must drop it.
+    @Test func sessionGuardsRedirects() {
+        #expect(ImageLoader.makeSession().delegate is RedirectGuard)
+    }
+
     @Test func deduplicatesConcurrentRequests() async throws {
         servePoster(delay: .milliseconds(200))
         let loader = ImageLoader(session: StubURLProtocol.session())

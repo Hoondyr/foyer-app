@@ -20,8 +20,9 @@ extension URLSession {
 }
 
 #if canImport(Security) && canImport(CryptoKit)
-/// Lets a pinned certificate through and remembers what an untrusted server showed.
-final class PinningDelegate: NSObject, URLSessionDelegate, Sendable {
+/// Lets a pinned certificate through and remembers what an untrusted server showed. Redirects
+/// follow `RedirectRule`.
+final class PinningDelegate: NSObject, URLSessionTaskDelegate, Sendable {
     let store: CertificateTrustStore
 
     init(store: CertificateTrustStore) {
@@ -44,6 +45,13 @@ final class PinningDelegate: NSObject, URLSessionDelegate, Sendable {
         case .trust: return (.useCredential, URLCredential(trust: trust))
         case .useDefault: return (.performDefaultHandling, nil)
         }
+    }
+
+    func urlSession(
+        _ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+        newRequest request: URLRequest
+    ) async -> URLRequest? {
+        RedirectRule.follow(request, from: task.originalRequest ?? request)
     }
 
     /// SHA-256 of the server's own (leaf) certificate.

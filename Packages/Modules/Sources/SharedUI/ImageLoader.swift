@@ -34,7 +34,8 @@ public actor ImageLoader {
         let configuration = URLSessionConfiguration.default
         configuration.urlCache = URLCache(memoryCapacity: 32 * 1024 * 1024, diskCapacity: 512 * 1024 * 1024)
         configuration.requestCachePolicy = .returnCacheDataElseLoad
-        return URLSession(configuration: configuration)
+        // Poster requests carry the server's key.
+        return URLSession(configuration: configuration, delegate: RedirectGuard(), delegateQueue: nil)
     }
 
     public func image(for source: ImageSource, maxPixelSize: Int) async throws -> UIImage {
