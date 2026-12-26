@@ -20,13 +20,11 @@ struct SeriesListScreen: View {
     @Environment(FeedbackCenter.self) private var feedback
     @Environment(AppEnvironment.self) private var environment
     @State private var addTarget: SonarrSession?
-    @State private var justAdded: SeriesRoute?
     @State private var bulkSheet: SeriesBulkSheet?
     @State private var pendingRoot: String?
     @State private var askMove = false
     @Environment(\.librarySwitch) private var librarySwitch
     @Environment(\.isLibrarySectionActive) private var isLibrarySectionActive
-    @Environment(\.libraryPopToRoot) private var popToRoot
     @Environment(\.libraryPush) private var push
     /// Asks the root to try the servers that couldn't be reached again.
     @Environment(\.retryServerConnections) private var retryConnections
@@ -123,14 +121,13 @@ struct SeriesListScreen: View {
         .navigationDestination(for: SeriesRoute.self) { route in
             detail(route)
         }
-        .navigationDestination(item: $justAdded) { route in
-            detail(route)
-        }
         .sheet(item: $addTarget) { target in
             AddSeriesScreen(session: target) { series in
                 Task {
                     await model.load()
-                    justAdded = SeriesRoute(server: target.id, id: series.id)
+                    // Onto the path, like a tapped row: with a separate item destination, the next
+                    // pushed screen would open behind this one.
+                    push(SeriesRoute(server: target.id, id: series.id))
                 }
             }
         }
@@ -222,8 +219,6 @@ struct SeriesListScreen: View {
         }
         // Leaving the tab ends Select mode, so stale picks can't be deleted later. Sheets don't trigger this.
         .onDisappear { model.selection.end() }
-        // Tapping the Library tab again also closes a screen opened after adding.
-        .onChange(of: popToRoot) { if isLibrarySectionActive { justAdded = nil } }
         // Switching to another Library section ends Select mode and closes search here too,
         // so the keyboard doesn't keep typing into a hidden list. The search text is kept.
         .onChange(of: isLibrarySectionActive) { _, active in

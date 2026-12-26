@@ -20,13 +20,12 @@ struct ArtistListScreen: View {
     @State private var successTick = 0
     @Environment(FeedbackCenter.self) private var feedback
     @State private var addTarget: LidarrSession?
-    @State private var justAdded: ArtistRoute?
     @State private var bulkSheet: ArtistBulkSheet?
     @State private var pendingRoot: String?
     @State private var askMove = false
     @Environment(\.librarySwitch) private var librarySwitch
     @Environment(\.isLibrarySectionActive) private var isLibrarySectionActive
-    @Environment(\.libraryPopToRoot) private var popToRoot
+    @Environment(\.libraryPush) private var push
     /// Asks the root to try the servers that couldn't be reached again.
     @Environment(\.retryServerConnections) private var retryConnections
     @State private var searchPresented = false
@@ -96,7 +95,6 @@ struct ArtistListScreen: View {
         // The slim Edit / Delete bar takes the tab bar's place while selecting, as in Photos.
         .toolbar(model.selection.isSelecting ? .hidden : .automatic, for: .tabBar)
         .navigationDestination(for: ArtistRoute.self) { route in detail(route) }
-        .navigationDestination(item: $justAdded) { route in detail(route) }
         .navigationDestination(for: MissingRoute.self) { _ in
             MissingAlbumsScreen(sessions: sessions, connectFailures: connectFailures)
                 .popsOnLibraryReselect()
@@ -104,7 +102,9 @@ struct ArtistListScreen: View {
         .sheet(item: $addTarget) { target in
             AddArtistScreen(session: target) { artist in
                 model.insert(artist, on: target.tag)
-                justAdded = ArtistRoute(server: target.id, id: artist.id)
+                // Onto the path, like a tapped row: with a separate item destination, the next
+                // pushed screen would open behind this one.
+                push(ArtistRoute(server: target.id, id: artist.id))
             }
         }
         .toolbar {
@@ -181,8 +181,6 @@ struct ArtistListScreen: View {
         }
         // Leaving the tab ends Select mode, so stale picks can't be deleted later. Sheets don't trigger this.
         .onDisappear { model.selection.end() }
-        // Tapping the Library tab again also closes a screen opened after adding.
-        .onChange(of: popToRoot) { if isLibrarySectionActive { justAdded = nil } }
         // Switching to another Library section ends Select mode and closes search here too, so
         // the keyboard doesn't keep typing into a hidden list. The search text is kept.
         .onChange(of: isLibrarySectionActive) { _, active in

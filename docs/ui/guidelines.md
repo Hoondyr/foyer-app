@@ -16,6 +16,7 @@ The app should feel like Apple made it. So the first rule is: **use the system c
 - **Filter icon:** `line.3.horizontal.decrease.circle`, and the `.fill` variant while a filter other than All is on.
 - **Select mode:** the Select button is `checkmark.circle`. While selecting, the top bar's trailing side holds only Select All / Deselect All then Done (both text, side by side; the back button stays), and the subtitle reads "N selected". The tab bar hides, and a slim system bottom toolbar (`.bottomBar`) shows Edit (`pencil`, a menu when there are several edits) on the left and a red Delete (`trash`) on the right, as in Photos (`BulkEditMenu`, `BulkDeleteButton`). Edit and Delete sit at the bottom so the top bar keeps room for the title.
 - `.bottomBar` toolbars are only for Select mode. No floating bottom buttons; a sheet's action is its top-right verb.
+- **One way to push per stack:** a screen whose rows push route values (`NavigationLink(value:)`) opens everything else through the stack's path too (`\.libraryPush` in the Library), never with `.navigationDestination(item:)`. Mixing them opens the next screen behind the current one.
 
 ## 2. Sheets
 

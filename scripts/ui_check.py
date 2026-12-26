@@ -144,6 +144,8 @@ def check(path: Path, findings: list, strict_proposed: bool) -> None:
             add(n, "error-icon", "load errors use `exclamationmark.triangle`", "§10")
         if re.search(r"\.alert\(", code):
             add(n, "alert", "alerts only for information that must be read; results go through FeedbackCenter", "§10", minor=True)
+        if "navigationDestination(item:" in code and any("NavigationLink(value:" in l.split("//", 1)[0] for l in lines):
+            add(n, "mixed-push", "screen pushes route values too, so a later push can open behind this one; append the route to the stack's path (`\\.libraryPush`)", "§1")
 
 
 def main(argv: list[str]) -> int:
