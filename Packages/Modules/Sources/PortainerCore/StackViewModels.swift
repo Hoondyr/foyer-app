@@ -135,23 +135,33 @@ public final class StackModel {
         try await exclusive { () async throws(APIError) in try await client.stopStack(id: stack.id, env: env) }
     }
 
-    /// Deploys the stack again with its own file and variables. Refused when Portainer's
+    /// Deploys the stack again with the file and variables Portainer has now. Refused when the
     /// variables couldn't be read, since sending none would wipe them.
     public func redeploy(options: StackDeployOptions) async throws(APIError) {
         guard let stack else { return }
-        guard !stack.variablesUnreadable else { throw APIError.decoding("The stack's variables couldn't be read") }
         try await exclusive { () async throws(APIError) in
-            let text = try await currentFile(for: stack)
-            try await client.updateStack(id: stack.id, env: env, file: text, variables: stack.variables, options: options)
+            let current = try await client.deployableStack(id: stack.id, env: env)
+            let text = try await client.stackFile(id: current.id)
+            try await client.updateStack(id: current.id, env: env, file: text, variables: current.variables, options: options)
         }
+    }
+
+    /// An editor on the file and variables Portainer has now. Nil while another action runs.
+    public func editor() async throws(APIError) -> StackEditorModel? {
+        guard let stack, !isWorking else { return nil }
+        isWorking = true
+        defer { isWorking = false }
+        let current = try await client.deployableStack(id: stack.id, env: env)
+        return StackEditorModel(env: env, client: client, stack: current, file: try await client.stackFile(id: current.id))
     }
 
     /// Pulls a Git stack's file from its own branch and deploys it.
     public func pullAndRedeploy(options: StackDeployOptions) async throws(APIError) {
-        guard let stack, let git = stack.git else { return }
-        guard !stack.variablesUnreadable else { throw APIError.decoding("The stack's variables couldn't be read") }
+        guard let stack, stack.isGit else { return }
         try await exclusive { () async throws(APIError) in
-            try await client.gitRedeploy(id: stack.id, env: env, git: git, variables: stack.variables, options: options)
+            let current = try await client.deployableStack(id: stack.id, env: env)
+            guard let git = current.git else { throw APIError.notFound }
+            try await client.gitRedeploy(id: current.id, env: env, git: git, variables: current.variables, options: options)
         }
     }
 
@@ -161,13 +171,6 @@ public final class StackModel {
         guard let stack, !isWorking else { return false }
         try await exclusive { () async throws(APIError) in try await client.deleteStack(id: stack.id, env: env) }
         return true
-    }
-
-    private func currentFile(for stack: PortainerStack) async throws(APIError) -> String {
-        if let file { return file }
-        let text = try await client.stackFile(id: stack.id)
-        file = text
-        return text
     }
 
     /// One stack action at a time: a second one while the first runs (a double tap, Start
@@ -248,11 +251,30 @@ public final class StackEditorModel {
         savedVariables = variables
     }
 
+    /// Whether the file or variables were changed in Portainer since the editor opened, so
+    /// saving would undo that.
+    public func changedInPortainer() async throws(APIError) -> Bool {
+        guard let stack else { return false }
+        let current = try await client.deployableStack(id: stack.id, env: env)
+        if current.variables != savedVariables { return true }
+        return try await client.stackFile(id: stack.id) != savedFile
+    }
+
     public func create() async throws(APIError) -> PortainerStack {
         let created = try await client.createStack(env: env, name: name, file: file, variables: variables)
         savedFile = file
         savedVariables = variables
         name = ""
         return created
+    }
+}
+
+private extension PortainerServicing {
+    /// The stack as Portainer has it now, or an error when it's gone or its variables can't be
+    /// read (sending the stack back would lose them).
+    func deployableStack(id: Int, env: Int) async throws(APIError) -> PortainerStack {
+        guard let stack = try await stacks(env: env).first(where: { $0.id == id }) else { throw .notFound }
+        guard !stack.variablesUnreadable else { throw .decoding("The stack's variables couldn't be read") }
+        return stack
     }
 }

@@ -91,6 +91,56 @@ private func container(_ name: String, stack: String?, state: ContainerState = .
         #expect(await fake.calls.contains("update stack 2 env=3 file=services: {}\n vars=TZ=UTC repull=true prune=true"))
     }
 
+    /// Edited in Portainer after the screen loaded: the newer file and variables are deployed.
+    @Test func redeploySendsWhatPortainerHasNow() async throws {
+        let fake = await fake()
+        let model = StackModel(env: 3, name: "media", client: fake)
+        await model.load()
+        await fake.set(file: "newer\n", stack: 2)
+        await fake.set(stacks: [PortainerStack(id: 2, name: "media", endpointID: 3, variables: [StackVariable(name: "TZ", value: "CET")])], env: 3)
+        try await model.redeploy(options: StackDeployOptions(repull: false, prune: false))
+        #expect(await fake.calls.contains("update stack 2 env=3 file=newer\n vars=TZ=CET repull=false prune=false"))
+    }
+
+    @Test func pullAndRedeploySendsVariablesPortainerHasNow() async throws {
+        let fake = await fake()
+        let model = StackModel(env: 3, name: "tools", client: fake)
+        await model.load()
+        let git = StackGit(url: "https://github.com/me/tools.git", reference: "refs/heads/next", path: "docker-compose.yml")
+        await fake.set(stacks: [PortainerStack(id: 5, name: "tools", endpointID: 3, variables: [StackVariable(name: "A", value: "1")], git: git)], env: 3)
+        try await model.pullAndRedeploy(options: StackDeployOptions(repull: false, prune: false))
+        #expect(await fake.calls.contains("git redeploy 5 env=3 ref=refs/heads/next vars=A=1 repull=false prune=false"))
+    }
+
+    @Test func redeployStopsWhenVariablesBecameUnreadable() async throws {
+        let fake = await fake()
+        let model = StackModel(env: 3, name: "media", client: fake)
+        await model.load()
+        await fake.set(stacks: [PortainerStack(id: 2, name: "media", endpointID: 3, variablesUnreadable: true)], env: 3)
+        await #expect(throws: APIError.self) { try await model.redeploy(options: StackDeployOptions(repull: false, prune: false)) }
+        #expect(!(await fake.calls.contains { $0.hasPrefix("update stack") }))
+    }
+
+    @Test func redeployStopsWhenTheStackIsGone() async throws {
+        let fake = await fake()
+        let model = StackModel(env: 3, name: "media", client: fake)
+        await model.load()
+        await fake.set(stacks: [], env: 3)
+        await #expect(throws: APIError.notFound) { try await model.redeploy(options: StackDeployOptions(repull: false, prune: false)) }
+        #expect(!(await fake.calls.contains { $0.hasPrefix("update stack") }))
+    }
+
+    @Test func editorOpensOnWhatPortainerHasNow() async throws {
+        let fake = await fake()
+        let model = StackModel(env: 3, name: "media", client: fake)
+        await model.load()
+        await fake.set(file: "newer\n", stack: 2)
+        let editor = try #require(try await model.editor())
+        #expect(editor.file == "newer\n")
+        #expect(!editor.isDirty)
+        #expect(!model.isWorking)
+    }
+
     @Test func pullAndRedeployUsesGitReference() async throws {
         let fake = await fake()
         let model = StackModel(env: 3, name: "tools", client: fake)
@@ -213,5 +263,19 @@ private func container(_ name: String, stack: String?, state: ContainerState = .
         try await model.save(options: model.defaultOptions)
         #expect(await fake.calls.contains("update stack 2 env=3 file=b\n vars=TZ=UTC,PUID=1000 repull=false prune=true"))
         #expect(!model.isDirty)
+    }
+
+    @Test func editorSeesChangesMadeInPortainer() async throws {
+        let fake = FakePortainer()
+        await fake.set(stacks: [media], env: 3)
+        await fake.set(file: "a\n", stack: 2)
+        let model = StackEditorModel(env: 3, client: fake, stack: media, file: "a\n")
+        model.file = "mine\n"
+        #expect(try await !model.changedInPortainer())
+        await fake.set(file: "theirs\n", stack: 2)
+        #expect(try await model.changedInPortainer())
+        await fake.set(file: "a\n", stack: 2)
+        await fake.set(stacks: [PortainerStack(id: 2, name: "media", endpointID: 3)], env: 3)
+        #expect(try await model.changedInPortainer())
     }
 }

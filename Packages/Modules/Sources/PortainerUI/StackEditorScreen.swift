@@ -16,6 +16,9 @@ struct StackEditorScreen: View {
     @State private var confirmCancel = false
     @State private var deploying = false
     @State private var showVariables = false
+    /// Asking Portainer whether the stack changed since the editor opened.
+    @State private var checking = false
+    @State private var confirmOverwrite = false
     /// A deploy is on its way: no second one, and no Cancel, until Portainer answers.
     @State private var saving = false
 
@@ -77,10 +80,16 @@ struct StackEditorScreen: View {
                             if model.isCreating {
                                 Task { await create() }
                             } else {
-                                deploying = true
+                                Task { await checkThenDeploy() }
                             }
                         }
-                        .disabled(!model.canSave || (!model.isCreating && !model.isDirty))
+                        .disabled(checking || !model.canSave || (!model.isCreating && !model.isDirty))
+                        .confirmationDialog("Overwrite the changes made in Portainer?", isPresented: $confirmOverwrite, titleVisibility: .visible) {
+                            Button("Overwrite", role: .destructive) { deploying = true }
+                            Button("Keep Editing", role: .cancel) {}
+                        } message: {
+                            Text("This stack was changed there after you opened it here. To see those changes, copy what you need, close the editor and open it again.")
+                        }
                     }
                 }
             }
@@ -95,6 +104,17 @@ struct StackEditorScreen: View {
             .feedbackBanner()
         }
         .interactiveDismissDisabled(model.isDirty || saving)
+    }
+
+    /// Asks before undoing an edit made in Portainer meanwhile, then shows the deploy options.
+    private func checkThenDeploy() async {
+        checking = true
+        defer { checking = false }
+        do throws(APIError) {
+            if try await model.changedInPortainer() { confirmOverwrite = true } else { deploying = true }
+        } catch {
+            if error != .cancelled { feedback.fail(error) }
+        }
     }
 
     private func update(_ options: StackDeployOptions) async {

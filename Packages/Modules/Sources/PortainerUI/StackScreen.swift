@@ -183,7 +183,7 @@ struct StackScreen: View {
                 Button("Redeploy", systemImage: "arrow.triangle.2.circlepath") { deploy = .redeploy }
                     .disabled(stack.variablesUnreadable)
                 Button("Edit Stack", systemImage: "pencil") {
-                    editing = StackEditorModel(env: model.env, client: client, stack: stack, file: model.file ?? "")
+                    Task { await edit() }
                 }
                 .disabled(model.file == nil || stack.variablesUnreadable)
             }
@@ -217,6 +217,14 @@ struct StackScreen: View {
                     })
                 }
             }
+        }
+    }
+
+    private func edit() async {
+        do throws(APIError) {
+            editing = try await model.editor()
+        } catch {
+            if error != .cancelled { feedback.fail(error) }
         }
     }
 
