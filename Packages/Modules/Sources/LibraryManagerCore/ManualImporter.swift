@@ -59,6 +59,44 @@ extension ManualImporting {
     public func tracks(releaseID: Int) async throws(APIError) -> [ImportEpisode] { [] }
 }
 
+/// The server's answer to a re-check, apart from the files whose names it couldn't read.
+public struct RecheckResult: Sendable {
+    public var files: [ManualImportFile]
+    /// Paths the server refused to check. They can still be imported once they have a match.
+    public var unreadablePaths: [String]
+
+    public init(files: [ManualImportFile], unreadablePaths: [String] = []) {
+        self.files = files
+        self.unreadablePaths = unreadablePaths
+    }
+}
+
+extension ManualImporting {
+    /// Re-checks the files. Radarr and Sonarr fail the whole request when they can't parse one
+    /// file's name, although their import command accepts that file, so a failed batch is split
+    /// until the unreadable names are apart from the rest. Any other error is thrown.
+    public func recheck(_ files: [ManualImportFile]) async throws(APIError) -> RecheckResult {
+        do throws(APIError) {
+            return RecheckResult(files: try await reprocess(files))
+        } catch {
+            guard error.isUnreadableFileName else { throw error }
+            guard files.count > 1 else { return RecheckResult(files: [], unreadablePaths: files.map(\.path)) }
+            let middle = files.count / 2
+            let first = try await recheck(Array(files[..<middle]))
+            let second = try await recheck(Array(files[middle...]))
+            return RecheckResult(files: first.files + second.files, unreadablePaths: first.unreadablePaths + second.unreadablePaths)
+        }
+    }
+}
+
+extension APIError {
+    /// Radarr's "Unable to parse movie info from path: …" and Sonarr's "Unable to parse episode info from path: …".
+    var isUnreadableFileName: Bool {
+        guard case let .server(status: 500, message: message?) = self else { return false }
+        return message.hasPrefix("Unable to parse ") && message.contains(" info from path")
+    }
+}
+
 /// Manual import over the endpoints the arrs share (v3 for Sonarr and Radarr, v1 for Lidarr).
 /// Each service supplies its own library list and episode (or album and track) lists.
 public struct ManagerManualImporter: ManualImporting {

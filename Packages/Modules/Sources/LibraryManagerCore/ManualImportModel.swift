@@ -41,12 +41,14 @@ public struct ManualImportModel: Sendable {
     public var selectedWithProblems: [ManualImportFile] { selectedFiles.filter { !$0.rejections.isEmpty } }
     /// Selected files the server can't import yet: no series or movie, or (for series) no episodes.
     public var blockedFiles: [ManualImportFile] {
-        selectedFiles.filter { file in
-            switch kind {
-            case .movie: file.mediaID == nil
-            case .series: file.mediaID == nil || file.seasonNumber == nil || file.episodes.isEmpty
-            case .artist: file.mediaID == nil || file.albumID == nil || file.albumReleaseID == nil || file.episodes.isEmpty
-            }
+        selectedFiles.filter(isBlocked)
+    }
+
+    private func isBlocked(_ file: ManualImportFile) -> Bool {
+        switch kind {
+        case .movie: file.mediaID == nil
+        case .series: file.mediaID == nil || file.seasonNumber == nil || file.episodes.isEmpty
+        case .artist: file.mediaID == nil || file.albumID == nil || file.albumReleaseID == nil || file.episodes.isEmpty
         }
     }
 
@@ -170,6 +172,17 @@ public struct ManualImportModel: Sendable {
             if reply.rejections.isEmpty { selection.insert(file.id) }
         }
     }
+
+    /// Takes a re-check with files whose names the server couldn't read. Those keep the user's
+    /// match and become selected once it is complete, as in the web UI. They keep a problem, so
+    /// Import still asks first.
+    public mutating func merge(_ result: RecheckResult) {
+        merge(rechecked: result.files)
+        for index in files.indices where result.unreadablePaths.contains(files[index].path) {
+            files[index].rejections = ["Unable to parse file"]
+            if !isBlocked(files[index]) { selection.insert(files[index].id) }
+        }
+    }
 }
 
 /// The words the feedback banner uses for a manual import.
@@ -177,6 +190,19 @@ public enum ImportFeedback {
     private static func files(_ count: Int) -> String { count == 1 ? "1 file" : "\(count) files" }
 
     public static func working(count: Int) -> String { "Importing \(files(count))…" }
+
+    /// After a re-check: `problems` counts the changed files with rejections, `unreadable` those
+    /// among them that only have a name the server can't read.
+    public static func rechecked(problems: Int, unreadable: Int) -> String {
+        switch problems {
+        case 0: "Ready to import"
+        case unreadable: unreadable == 1
+            ? "File name not recognised, but you can import it"
+            : "\(unreadable) file names not recognised, but you can import them"
+        case 1: "1 file still has problems"
+        default: "\(problems) files still have problems"
+        }
+    }
 
     public static func result(_ outcome: CommandOutcome?, count: Int) -> SearchFeedback.Result {
         switch outcome {

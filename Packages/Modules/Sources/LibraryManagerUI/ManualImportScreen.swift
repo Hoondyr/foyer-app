@@ -309,10 +309,10 @@ public struct ManualImportScreen: View {
 
         feedback.begin(changed.count == 1 ? "Checking file…" : "Checking \(changed.count) files…")
         do throws(APIError) {
-            let reply = try await importer.reprocess(changed)
-            update { $0.merge(rechecked: reply) }
+            let result = try await importer.recheck(changed)
+            update { $0.merge(result) }
             let problems = (state.value?.files ?? []).filter { changedIDs.contains($0.id) && !$0.rejections.isEmpty }.count
-            feedback.succeed(problems == 0 ? "Ready to import" : (problems == 1 ? "1 file still has problems" : "\(problems) files still have problems"))
+            feedback.succeed(ImportFeedback.rechecked(problems: problems, unreadable: result.unreadablePaths.count))
         } catch {
             feedback.fail(error)
         }
